@@ -5,12 +5,12 @@
     <tr>
       <th><a href="#installation">Install</a></th>
       <th><a href="#Packages Overview">Packages</a></th>
-      <th><a href="#File Structure">File Structure</a></th>
+      <th><a href="#Files">File Structure</a></th>
       <th><a href="#REST API">REST API</a></th>
       <th><a href="#Features">Features</a></th>
       <th><a href="#Authentication">Authentication</a></th>
       <th><a href="#RBAC">RBAC</a></th>
-      <th><a href="#Documentation">Documentation</a></th> 
+      <th><a href="#API Doc">Documentation</a></th> 
       <th><a href="#License">License</a></th> 
    </tr>
   </thead>
