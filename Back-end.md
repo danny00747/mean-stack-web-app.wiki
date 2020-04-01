@@ -1,5 +1,7 @@
-# Table of contents 
 
+# A RESTful API in NodeJS build with the Express framework
+
+## Table of contents 
 <table>
   <thead>
     <tr>
@@ -18,10 +20,13 @@
 
 ## Installation
 
-with [**npm**](https://www.npmjs.com/package/accesscontrol): `npm i accesscontrol --save`  
-with [**yarn**](https://yarn.pm/accesscontrol): `yarn add accesscontrol`
-
 For the backend side of this MEAN web application, before anything else, you need to make sure you have node or yarn, nodemon installed and others packages that i will get to in a min. All  can  be  installed  on  Windows, macOS, and all mainstream Linux distributions.
+
+If it's not already the case, here is how to do it : 
+
+* install [**node**](https://nodejs.org/en/download/)
+* install [**yarn**](https://classic.yarnpkg.com/en/docs/install/#windows-stable)
+* install [**nodemon**](https://www.npmjs.com/package/nodemon) : `npm install nodemon`
 
 ## Packages Overview
 
