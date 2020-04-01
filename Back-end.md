@@ -5,7 +5,7 @@
     <tr>
       <th><a href="#installation">Install</a></th>
       <th><a href="#Packages Overview">Packages</a></th>
-      <th><a href="#Files">File Structure</a></th>
+      <th><a href="#File Structure">Files</a></th>
       <th><a href="#REST API">REST API</a></th>
       <th><a href="#Features">Features</a></th>
       <th><a href="#Authentication">Authentication</a></th>
