@@ -272,7 +272,7 @@ You can read the full [**API reference**](https://danny00747.github.io/mean-stac
 
 ## Postman
 
-We used Postman to test our API
+We used Postman to test our API routes. 
 
 ## Licence & Copyright
 
