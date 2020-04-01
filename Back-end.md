@@ -21,12 +21,56 @@
 with [**npm**](https://www.npmjs.com/package/accesscontrol): `npm i accesscontrol --save`  
 with [**yarn**](https://yarn.pm/accesscontrol): `yarn add accesscontrol`
 
+For the backend side of this MEAN web application, before anything else, you need to make sure you have node or yarn, nodemon installed and others packages that i will get to in a min. 
+
 ## Packages Overview
 
-```js
-const AccessControl = require('accesscontrol');
-// or:
-// import { AccessControl } from 'accesscontrol';
+In every Node application, you should have a file in the root folder of the application called `package.json`. This file can contain various metadata about a project, including the packages that it depends on to run. The following listing shows the `package.json` file that you can find in the root folder of the backend side of this application.
+
+
+```json
+{
+  "name": "server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "back end server with node.js",
+  "main": "app.js",
+  "scripts": {
+    "start": "node ./bin/www",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/danny00747/mean-stack-web-app.git"
+  },
+  "keywords": [
+    "backend",
+    "server"
+  ],
+  "author": "Daniel Olivier",
+  "license": "MIT",
+  "dependencies": {
+    "accesscontrol": "^2.2.1",
+    "bcryptjs": "^2.4.3",
+    "body-parser": "^1.19.0",
+    "consola": "^2.11.3",
+    "cors": "^2.8.5",
+    "dotenv": "^8.2.0",
+    "express": "^4.17.1",
+    "jsonwebtoken": "^8.5.1",
+    "mongoose": "^5.9.3",
+    "mongoose-unique-validator": "^2.0.3",
+    "passport": "^0.4.1",
+    "passport-jwt": "^4.0.0",
+    "readline": "^1.3.0",
+    "watch": "^1.0.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.1",
+    "@types/mongoose": "^5.7.3"
+  }
+}
+
 ```
 
 ### File Structure
