@@ -1,40 +1,27 @@
 
 
-
-### Role and Attribute based Access Control for Node.js  
-
-Many [RBAC][rbac] (Role-Based Access Control) implementations differ, but the basics is widely adopted since it simulates real life role (job) assignments. But while data is getting more and more complex; you need to define policies on resources, subjects or even environments. This is called [ABAC][abac] (Attribute-Based Access Control).
-
-With the idea of merging the best features of the two (see this [NIST paper][nist-paper]); this library implements RBAC basics and also focuses on *resource* and *action* attributes.
-
 <table>
   <thead>
     <tr>
       <th><a href="#installation">Install</a></th>
-      <th><a href="#guide">Examples</a></th>
-      <th><a href="#roles">Roles</a></th>
-      <th><a href="#actions-and-action-attributes">Actions</a></th>
-      <th><a href="#checking-permissions-and-filtering-attributes">Permissions</a></th>
-      <th><a href="#defining-all-grants-at-once">More</a></th>
-      <th><a href="https://github.com/onury/accesscontrol/blob/master/docs/FAQ.md">F.A.Q.</a></th>
-      <th><a href="https://onury.io/accesscontrol?api=ac">API Reference</a></th>
-    </tr>
+      <th><a href="#Packages Overview">Packages</a></th>
+      <th><a href="#File Structure">File Structure</a></th>
+      <th><a href="#REST API">REST API</a></th>
+      <th><a href="#Features">Features</a></th>
+      <th><a href="#Authentication">Authentication</a></th>
+      <th><a href="#RBAC">RBAC</a></th>
+      <th><a href="#Documentation">Documentation</a></th> 
+      <th><a href="#License">License</a></th> 
+   </tr>
   </thead>
 </table>
-
-## Core Features
-
-- Chainable, friendly API.  
-
-
-_In order to build on more solid foundations, this library (v1.5.0+) is completely re-written in TypeScript._
 
 ## Installation
 
 with [**npm**](https://www.npmjs.com/package/accesscontrol): `npm i accesscontrol --save`  
 with [**yarn**](https://yarn.pm/accesscontrol): `yarn add accesscontrol`
 
-## Guide
+## Packages Overview
 
 ```js
 const AccessControl = require('accesscontrol');
@@ -42,20 +29,20 @@ const AccessControl = require('accesscontrol');
 // import { AccessControl } from 'accesscontrol';
 ```
 
-### Basic Example
+### File Structure
 
 Define roles and grants one by one.
 
-### Express.js Example
+### REST API
 
 Check role permissions for the requested resource and action, if granted; respond with filtered attributes.
 
 
-## Roles
+## Features
 
 You can create/define roles simply by calling `.grant(<role>)` or `.deny(<role>)` methods on an `AccessControl` instance.  
 
-## Actions and Action-Attributes
+## Authentication
 
 [CRUD][crud] operations are the actions you can perform on a resource. 
 
@@ -84,7 +71,7 @@ You can create/define roles simply by calling `.grant(<role>)` or `.deny(<role>)
     </tbody>
 </table>  
 
-## Checking Permissions and Filtering Attributes
+## RBAC
 
 You can call `.can(<role>).<action>(<resource>)` on an `AccessControl` instance to check for granted permissions for a specific resource and action.
 
@@ -98,18 +85,6 @@ It accepts either an `Object`
 
 You can read the full [**API reference**][docs] with lots of details, features and examples.  
 And more at the [F.A.Q. section][faq].
-
-## Change-Log
-
-See [CHANGELOG][changelog].
-
-## Contributing
-
-Clone original project:
-
-```sh
-git clone https://github.com/onury/accesscontrol.git
-```
 
 ## License
 
