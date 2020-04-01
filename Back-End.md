@@ -192,9 +192,9 @@ The API documentation available [here](https://danny00747.github.io/mean-stack-w
 - [x] All CRUD ops possible on users model
 - [x] Can register user who is directly stored in a the database
 - [x] Stores hashed passwords in the database
-- [x] Can authenticate user with valide a valid JWT 
+- [x] Can authenticate users using Json Web Tokens 
 - [x] Can assign users roles such as admin, teacher and student
-- [x] All users of the application have permissions as to what they are allowed to do or not to do. 
+- [x] All users of the application have permissions assigned to them defining what they are & aren't allowed to do.
 - [x] An error handler is available at every level of the application to avoid crashing the server.   
 
 ## Authentication
