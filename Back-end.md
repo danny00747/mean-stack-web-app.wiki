@@ -1,6 +1,12 @@
 
 # A RESTful API in NodeJS build with the Express framework
 
+Node.js is a JavaScript runtime environment that runs server-side. Within that environment, we can use JavaScript to build our software, our REST APIs, and invoke external services through their APIs. This fact is especially convenient for developers who are crossing over from front-end development as they should already be familiar with JavaScript, making the transition more natural. It also has the bonus of unifying all of the codebase under a single programming language.
+
+REST stands for REpresentational State Transfer. REST is web standards based architecture and uses HTTP Protocol. It revolves around resource where every component is a resource and a resource is accessed by a common interface using HTTP standard methods.
+
+A REST Server simply provides access to resources and REST client accesses and modifies the resources using HTTP protocol. Here each resource is identified by URIs/ global IDs. REST uses various representation to represent a resource like text, JSON, XML but JSON is the most popular one and the one we used in this application.
+
 ## Table of contents 
 <table>
   <thead>
@@ -178,7 +184,7 @@ The API documentation available [here](https://danny00747.github.io/mean-stack-w
 
 ### Backend Nodejs features 
 
-- [x] Server runs on port 5000
+- [x] Express server runs on port 5000
 - [x] All CRUD ops possible on questions model
 - [x] All CRUD ops possible on reviews model
 - [x] All CRUD ops possible on users model
