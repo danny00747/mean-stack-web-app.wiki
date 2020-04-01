@@ -10,7 +10,7 @@
       <th><a href="#Features">Features</a></th>
       <th><a href="#Authentication">Authentication</a></th>
       <th><a href="#RBAC">RBAC</a></th>
-      <th><a href="#Api-Doc">Api Doc</a></th> 
+      <th><a href="#API-documentation">API doc</a></th> 
       <th><a href="#License">License</a></th> 
    </tr>
   </thead>
@@ -74,7 +74,7 @@ In every Node application, you should have a file in the root folder of the appl
 
 Any  Node  application  or  module  can  have  dependencies  defined  in  a  `package.json` file. Installing them is easy and is done the same way regardless of the application or module. Using a terminal prompt in the same folder as the `package.json` file, run the following command : 
 
->``` npm install ```
+>**``` npm install ```**
 
 This command tells npm to install all the dependencies listed in the package.json file. When you run it, npm downloads all the packages listed as dependencies and installs them  in  a  specific  folder  in  the  application,  called  node_modules. npm installs each package into its own subfolder because each one is effectively a Node package in its own right. 
 
@@ -82,7 +82,7 @@ As such, each package also has its own package.json file defining the metadata, 
 
 ### Dependencies
 
-- accesscontrol
+- **accesscontrol**
   
 It's a Role and Attribute based Access Control for Node.js. 
 
@@ -92,7 +92,7 @@ With the idea of merging the best features of the two (see this NIST paper); thi
 
 This library was used to set up permissions and roles for different users such as admin, teacher and students. 
 
-- bcryptjs 
+- **bcryptjs**
 
 NPM bcryptjs is a library to hash and compare the passwords in Node.
 
@@ -100,7 +100,7 @@ To create a secure application, it is always considered a safe practice NOT to s
 
 Here is the solution, generate a hash (complex string and numbers) and store that hash in the database. You can decipher your hashed password later by using the comparing method.
 
-- body-parser
+- **body-parser**
 
 It's a Node.js body parsing middleware.
 
@@ -110,13 +110,13 @@ Using body parser allows you to access req.body from within your routes, and use
 
 A lot of frameworks other than Express have this functionality baked into the library, Express being the minimalistic framework it is, has this as a separate middleware module.
 
-- passport-jwt
+- **passport-jwt**
 
 A Passport strategy for authenticating with a JSON Web Token.
 
 This module lets you authenticate endpoints using a JSON web token. It is intended to be used to secure RESTful endpoints without sessions.
 
-- Others Dependencies
+- **Others Dependencies**
 
 They are self-explanatory
 
@@ -128,7 +128,7 @@ The backend is built in the MVC architecture. MVC architecture separates the dat
 
 A REST API is a stateless interface to your application. In the case of the MEAN stack,the REST API is used to create a stateless interface to your database, enabling a way for other applications to work with the data. REST APIs have an associated set of standards. 
 
-Although you don’t have to stick to these standards for your own API, it’s generally best to, as it means that any API you create will follow the same approach. It also means that you’re used to doing things the “right” way if you decide that you’re going to make your API public. In basic terms, a REST API takes an incoming HTTP request, does some processing, and always sends back an HTTP response
+Although you don’t have to stick to these standards for your own API, it’s generally best to, as it means that any API you create will follow the same approach. It also means that you’re used to doing things the “right” way if you decide that you’re going to make your API public. In basic terms, a REST API takes an incoming HTTP request, does some processing, and always sends back an HTTP response.
 
 <table>
     <thead>
@@ -191,63 +191,74 @@ In this section before you read any further you need to be familiar with these l
 Since we are using JWTs, we need to authenticate every single request that goes to a protected route, and thus, 
 we used the **`passport.authenticate()`** method a lot more.
 
+The basic flow looks like this:
 
+ 1. User logs in with username and password
+ 2. Express server validates the username and password, signs a JWT, and sends that JWT back to the user.
+ 3. The user will store the JWT in the browser (this is where our Angular app comes in) via **localStorage**.
+ 4. For every request, Angular will add the JWT stored in localStorage to the Authorization HTTP Header
+ 5. For every request, the Express app will run the `passport.authenticate()` middleware, which will extract the JWT from 
+    the Authorization header, verify it with a Public Key, and based on the result, either allow or disallow a user from 
+    visiting a route or making an API call.
 
+To authenticate using the `passport-jwt` strategy, the routes will look like so:
 
+```js
+router.get('/protected', passport.authenticate('jwt', { session: false }), (req, res, next) => {
+    res.status(200).send('If you get this data, you have been authenticated via JWT!');
+});
+```
+You can find the passport configuration [here](https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/config/passport.js "passport config")
 
-
-
-
-
-<table>
-    <thead>
-        <tr>
-            <th>Action</th>
-            <th>Possession</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td rowspan="2">
-            <b>C</b>reate<br />
-            <b>R</b>ead<br />
-            <b>U</b>pdate<br />
-            <b>D</b>elete<br />
-            </td>
-            <td>Own</td>
-            <td>The C|R|U|D action is (or not) to be performed on own resource(s) of the current subject.</td>
-        </tr>
-        <tr>
-            <td>Any</td>
-            <td>The C|R|U|D action is (or not) to be performed on any resource(s); including own.</td>
-        </tr>   
-    </tbody>
-</table>  
+1. When a user visits a protected route, they will attach their JWT to the HTTP Authorization header
+2. passport-jwt will grab that value and parse it using the **`ExtractJwt.fromAuthHeaderWithScheme("JWT")`** method.
+3. passport-jwt will take the extracted JWT along with the options we set and call the `jsonwebtoken` library’s verify() 
+   method.
+4. If the verification is successful, `passport-jwt` will find the user in the database, attach it to the req object, and 
+   allow the user to visit the given resource.
 
 ## RBAC
 
-You can call `.can(<role>).<action>(<resource>)` on an `AccessControl` instance to check for granted permissions for a specific resource and action.
+Role-based access control (**RBAC**) is an approach used to restrict access to certain parts of the system to only authorized users. The permissions to perform certain operations are assigned to only specific roles. Users of the system are assigned those roles, and through those assignments, they acquire the permissions needed to perform particular system functions. Since users are not assigned permissions directly, but only acquire them through the roles that have been assigned to them, management of individual user rights becomes a matter of simply assigning appropriate roles to a particular user.
 
+### Creating roles with AccessControl
 
-## Defining All Grants at Once
+We created specific roles and define permissions on each role for accessing resources. The file with all roles is [here](https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/controllers/roles.js "roles.js"). 
 
-You can pass the grants directly to the `AccessControl` constructor.
-It accepts either an `Object`
+All roles and permissions were created using the **`Accesscontrol`** package, it provides some handy methods for creating roles and defining what actions can be performed by each role, the grant method is used to create a role while methods such as `readAny`, `updateAny`, `deleteAny`, etc… are called action attributes because they define what actions each role can perform on a resource. The resource, in this case, is profile. To keep our application simple and to the point, we defined minimal actions for each role.
 
-## Api Doc
+Inheritance between roles can be achieved using the extend method, this allows a role to inherit all attributes defined on another role. The **`Accesscontrol`** package provides a plethora of features and if you want to dig deeper, there’s an in-depth official [documentation ](https://onury.io/accesscontrol/?api=ac "roles.js") available.
 
-You can read the full [**API reference**][docs] with lots of details, features and examples.  
-And more at the [F.A.Q. section][faq].
+### Allow only users with certain roles access certain routes
 
-## License
+```js
+const { roles } = require('../roles')
+ 
+exports.grantAccess = function(action, resource) {
+ return async (req, res, next) => {
+  try {
+   const permission = roles.can(req.user.role)[action](resource);
+   if (!permission.granted) {
+    return res.status(401).json({
+     error: "You don't have enough permission to perform this action"
+    });
+   }
+   next()
+  } catch (error) {
+   next(error)
+  }
+ }
+}
+```
 
-[**MIT**][license].
+The **`grantAccess`** middleware, on the other hand, allows only users with certain roles access to the route. It takes two arguments action and resource, action will be a value such as `readAny`, `deleteAny`, etc.. this indicates what action the user can perform while resource represents what resource the defined action has permission to operate on e.g profile. The `roles.can(userRole)[action](resource)` method determines if the user’s role has sufficient permission to perform the specified action of the provided resource. 
 
-[docs]:http://onury.io/accesscontrol/?api=ac
-[faq]:http://onury.io/accesscontrol/?content=faq
-[rbac]:https://en.wikipedia.org/wiki/Role-based_access_control
-[abac]:https://en.wikipedia.org/wiki/Attribute-Based_Access_Control
-[crud]:https://en.wikipedia.org/wiki/Create,_read,_update_and_delete
-[nist-paper]:http://csrc.nist.gov/groups/SNS/rbac/documents/kuhn-coyne-weil-10.pdf
-[changelog]:https://github.com/onury/accesscontrol/blob/master/CHANGELOG.md
-[license]:https://github.com/onury/accesscontrol/blob/master/LICENSE
+## API documentation
+
+You can read the full [**API reference**](https://danny00747.github.io/mean-stack-web-app/ "api doc") with lots of details, features and examples.  
+
+## Licence & Copyright
+
+This project is licensed under the **MIT** License - see the [LICENSE](https://github.com/danny00747/mean-stack-web-app/blob/master/LICENSE "LICENSE") file for details.
+
+© Daniel Olivier, EPHEC Louvain-la-Neuve
