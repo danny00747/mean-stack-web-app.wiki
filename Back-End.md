@@ -19,7 +19,7 @@ A REST Server simply provides access to resources and REST client accesses and m
       <th><a href="#Authentication">Authentication</a></th>
       <th><a href="#RBAC">RBAC</a></th>
       <th><a href="#API-documentation">API doc</a></th> 
-      <th><a href="#License">License</a></th> 
+      <th><a href="#Postman">Postman</a></th> 
    </tr>
   </thead>
 </table>
@@ -269,6 +269,10 @@ The **`grantAccess`** middleware, on the other hand, allows only users with cert
 ## API documentation
 
 You can read the full [**API reference**](https://danny00747.github.io/mean-stack-web-app/ "api doc") with lots of details, features and examples.  
+
+## Postman
+
+We used Postman to test our API
 
 ## Licence & Copyright
 
