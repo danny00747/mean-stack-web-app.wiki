@@ -10,7 +10,7 @@
       <th><a href="#Features">Features</a></th>
       <th><a href="#Authentication">Authentication</a></th>
       <th><a href="#RBAC">RBAC</a></th>
-      <th><a href="#API Doc">Documentation</a></th> 
+      <th><a href="#Api Doc">Api Doc</a></th> 
       <th><a href="#License">License</a></th> 
    </tr>
   </thead>
@@ -81,7 +81,7 @@ You can call `.can(<role>).<action>(<resource>)` on an `AccessControl` instance 
 You can pass the grants directly to the `AccessControl` constructor.
 It accepts either an `Object`
 
-## Documentation
+## Api Doc
 
 You can read the full [**API reference**][docs] with lots of details, features and examples.  
 And more at the [F.A.Q. section][faq].
