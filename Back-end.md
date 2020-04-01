@@ -34,7 +34,6 @@ With the idea of merging the best features of the two (see this [NIST paper][nis
       <th><a href="#guide">Examples</a></th>
       <th><a href="#roles">Roles</a></th>
       <th><a href="#actions-and-action-attributes">Actions</a></th>
-      <th><a href="#resources-and-resource-attributes">Resources</a></th>
       <th><a href="#checking-permissions-and-filtering-attributes">Permissions</a></th>
       <th><a href="#defining-all-grants-at-once">More</a></th>
       <th><a href="https://github.com/onury/accesscontrol/blob/master/docs/FAQ.md">F.A.Q.</a></th>
@@ -103,11 +102,7 @@ You can create/define roles simply by calling `.grant(<role>)` or `.deny(<role>)
             <td>The C|R|U|D action is (or not) to be performed on any resource(s); including own.</td>
         </tr>   
     </tbody>
-</table>
-
-## Resources and Resource-Attributes
-
-Multiple roles can have access to a specific resource. But depending on the context, you may need to limit the contents of the resource for specific roles.  
+</table>  
 
 ## Checking Permissions and Filtering Attributes
 
