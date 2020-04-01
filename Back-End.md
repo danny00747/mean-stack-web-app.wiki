@@ -135,6 +135,8 @@ They are self-explanatory
 
 The backend is built in the MVC architecture. MVC architecture separates the data (model), the display (view) and the application logic (controller). This separation aims to remove any  tight  coupling  between  the  components,  theoretically  making  code  more  maintainable and reusable. But this the backend is a REST API express app there are no views. Instead of views, there are routes that define the API endpoints. 
 
+The backend's files structure can be found [here](https://github.com/danny00747/mean-stack-web-app/tree/master/server-side "files structure")
+
 ### REST API
 
 A REST API is a stateless interface to your application. In the case of the MEAN stack,the REST API is used to create a stateless interface to your database, enabling a way for other applications to work with the data. REST APIs have an associated set of standards. 
