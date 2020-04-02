@@ -68,10 +68,10 @@ This database file is can be found [here](https://github.com/danny00747/mean-sta
 Creating a Mongoose connection can be as simple as declaring the URI for your data-base and passing it to Mongoose’s connect method. A database URI is a string following this construct:
 
 <h3 align="center">
-    <a><img width="800" height="110" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/mongoose-url.PNG" alt="review collection" /></a>
+    <a><img width="720" height="92" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/mongoose-url.PNG" alt="review collection" /></a>
 </h3>
 
-The  username,  password,  and  port  are  optional.  On  your  local  machine,  your  data-base URI will be simple. For now, assuming that you have MongoDB installed on your local machine, adding the following code snippet to the database config file is all you need to create a connection:
+The username, password, and port are optional. On your local  machine, your data-base URI will be simple. For now, assuming that you have MongoDB installed on your local machine, adding the following code snippet to the database config file is all you need to create a connection:
 
 ```js
 const mongoose = require('mongoose');
@@ -91,7 +91,7 @@ mongoose.connect(dbURL,
 });
 ```
 
-The _**mongoose.connect()**_ tells Mongoose to use its new internal **URLparser**, which avoids deprecation warnings  due to MongoDB deprecating but leaves available the older connection string parser. 
+The _**mongoose.connect()**_ tells Mongoose to use its new internal **URLparser**, which avoids deprecation warnings  due to MongoDB deprecating but leaves available the older connection string parser. The **useUnifiedTopology** option removes support for several connection options that are no longer relevant with the new topology engine.
 
 ### Monitoring The Connection With Mongoose Connection Events
 
