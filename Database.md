@@ -43,7 +43,7 @@ MongoDB talks  only  to  Mongoose,  and  Mongoose  in  turn  talks  to  Node  an
 ## Configuration
 ### Adding Mongoose to the application
 
-Mongoose is available as an **npm module**. As you saw in chapter 3, the quickest and easiest  way  to  install an `npm` module  is  through  the  command  line.  You  can  install Mongoose and add it to your list of dependencies in `package.json` with one command. Head over to terminal, and make sure that the prompt is at the root folder of the application, where the `package.json` file is. Then run the following command:
+Mongoose is available as an **npm module**. The easiest  way  to  install an `npm` module  is  through  the  command  line.  You  can  install Mongoose and add it to your list of dependencies in `package.json` with one command. Head over to terminal, and make sure that the prompt is at the root folder of the application, where the `package.json` file is. Then run the following command:
 
 ```bash 
 npm install mongoose
