@@ -274,23 +274,23 @@ You can read the full [**API reference**](https://danny00747.github.io/mean-stac
 
 We used Postman to test our API routes. 
 
-### Questions review
+### Questions collection
 
 <h1 align="center">
-    <a><img width="500" height="200" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/questions-collection.PNG
-" alt="questions review" /></a>
+    <a><img width="600" height="300" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/questions-collection.PNG
+" alt="questions collection" /></a>
 </h1>
 
-### Users review
+### Users collection
 
 <h1 align="center">
-    <a><img width="500" height="200" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/users-collection.PNG" alt="questions review" /></a>
+    <a><img width="600" height="350" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/users-collection.PNG" alt="users collection" /></a>
 </h1>
 
-### review review
+### Review collection
 
 <h1 align="center">
-    <a><img width="500" height="200" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/reviews-collection.PNG" alt="questions review" /></a>
+    <a><img width="600" height="120" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/reviews-collection.PNG" alt="review collection" /></a>
 </h1>
 
 
