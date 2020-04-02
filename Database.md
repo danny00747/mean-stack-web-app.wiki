@@ -193,6 +193,8 @@ That’s quite a lot of stuff in to the database config file, so take a moment t
 
 ## Models
 
+All models in the database can be found in the [**API documentation**](https://danny00747.github.io/mean-stack-web-app/ "api doc").  
+
 When you talk about modeling data, you’re describing how you want the data to be structured. In your application,  you  could  create  and  manage  the  definitions  manually  and  do  the  heavy  lifting  yourself,  or  you  could  use  **Mongoose** and  let  it  do  the hard work.
 
 ### What is Mongoose and how does it work?
