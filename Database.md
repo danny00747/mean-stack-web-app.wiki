@@ -140,7 +140,7 @@ if (process.platform === 'win32') {
 }
 
 ```
-This code emits the **SIGINT ** signal on Windows machines, allowing you to capture it and gracefully close down anything else you need to before the process ends.
+This code emits the **SIGINT** signal on Windows machines, allowing you to capture it and gracefully close down anything else you need to before the process ends.
 
 If you’re using `nodemon` to automatically restart the application, you’ll also have to listen to a second event on  the  Node process: **SIGUSR2**. Heroku uses a different event, **SIGTERM**, so you need to listen for that event as well.
 
