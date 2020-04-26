@@ -31,7 +31,7 @@ In simple words, you can say that - Mongo DB is a document-oriented database. It
 ## Mongoose
 
 <h3 align="center">
-    <a><img width="600" height="290" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/mongoose.PNG" alt="review collection" /></a>
+    <a><img width="600" height="290" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/mongoose.PNG" alt="review collection" /></a>
 </h3>
 
 You could connect your application directly to MongoDB and have the two interact by using the native driver. Although the native MongoDB driver is powerful, it isn’t particularly easy to work with. It also doesn’t offer a built-in way of defining and maintaining data structures. **Mongoose** exposes most of the functionality of the native driver, but in a more convenient way, designed to fit into the flow of application development.
@@ -68,7 +68,7 @@ This database file is can be found [here](https://github.com/danny00747/mean-sta
 Creating a Mongoose connection can be as simple as declaring the URI for your data-base and passing it to Mongoose’s connect method. A database URI is a string following this construct:
 
 <h3 align="center">
-    <a><img width="720" height="92" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/mongoose-url.PNG" alt="review collection" /></a>
+    <a><img width="720" height="92" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/mongoose-url.PNG" alt="review collection" /></a>
 </h3>
 
 The username, password, and port are optional. On your local  machine, your data-base URI will be simple. For now, assuming that you have MongoDB installed on your local machine, adding the following code snippet to the database config file is all you need to create a connection:
@@ -209,7 +209,7 @@ Let's get some naming conventions out of the way:
 * Each individual data entity defined in a schema is called a path.
 
 <h3 align="center">
-    <a><img width="700" height="320" src="https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/public/images/mongodb-naming.PNG" alt="review collection" /></a>
+    <a><img width="700" height="320" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/mongodb-naming.PNG" alt="review collection" /></a>
 </h3>
 
 One final definition is for models. A model is the compiled version of a schema. All data interactions using Mongoose go  through the model.
