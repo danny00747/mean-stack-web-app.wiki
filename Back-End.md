@@ -294,7 +294,7 @@ We used Postman to test our API routes.
 ### Review collection
 
 <h1 align="center">
-    <a><img width="600" height="120" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/reviews-collection.PNG" alt="review collection" /></a>
+    <a><img width="480" height="230" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/reviews-collection.PNG" alt="review collection" /></a>
 </h1>
 
 
