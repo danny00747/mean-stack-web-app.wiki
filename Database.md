@@ -22,6 +22,10 @@ As far as installation is concerned, in this section there are very few things t
 
 **MongoDB Compass** is the GUI for MongoDB. Compass allows you to analyze and understand the contents of your data without formal knowledge of MongoDB query syntax. In addition to exploring your data in a visual environment, you can also use Compass to optimize query performance, manage indexes, and implement document validation.
 
+### Atlas - MongoDB
+
+For deployment purposes, we set up a cloud database with MongoDB Atlas. MongoDB Atlas is the global cloud database service for modern applications. It provides an easy way to host and manage your data in the cloud. If you don't feel like creating a MongoDB Atlas account, we can give you read access to our cloud database already in place. 
+
 ## MongoDB
 
 MongoDB is an open-source document database that provides high performance, high availability, and automatic scaling.
