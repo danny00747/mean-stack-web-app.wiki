@@ -89,7 +89,9 @@ Any  Node  application  or  module  can  have  dependencies  defined  in  a  `pa
 
 This command tells npm to install all the dependencies listed in the package.json file. When you run it, npm downloads all the packages listed as dependencies and installs them  in  a  specific  folder  in  the  application,  called  node_modules. npm installs each package into its own subfolder because each one is effectively a Node package in its own right. 
 
-As such, each package also has its own package.json file defining the metadata, including the specific dependencies. It’s quite common for a package to have its own node_modules folder. You don’t need to worry about manu-ally installing all the nested dependencies, though, because this task is handled by the original `npm install` command
+As such, each package also has its own package.json file defining the metadata, including the specific dependencies. It’s quite common for a package to have its own node_modules folder. You don’t need to worry about manu-ally installing all the nested dependencies, though, because this task is handled by the original `npm install` command.
+
+It's possible that you encounter some errors after installing all dependencies due to the node version you have running on you machine. The backend sidee was built with the `node version 12.14.1.`. So if you get node version errors, try to install the 12.14.1 version of node.
 
 ### Dependencies
 
