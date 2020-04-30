@@ -45,11 +45,9 @@ Plusieurs types de personnes navigueront sur ce site :
 
 - [x] **En tant que** client, **je veux** accéder au test de niveau (d'anglais) en ligne **afin de** faciliter la répartitions des cours du professeur.
 - [x] **En tant que** client, **je veux** pouvoir laisser un commentaire **afin de** recommender (ou non) le produit choisi.
-- [ ] ~~**En tant que** client, **je veux** voir le planning avec les disponibilités du professeur **afin d**'avoir déjà une idée des possibilités des rdv pour les cours.~~
 
 
 #### Professeur (notre client) :
 
 - [x] **En tant que** professeur, **je veux** voir la liste des différents étudiants ainsi que la formule qu'ils ont demandé **afin de** faciliter l'organisation des cours.
 - [x] **En tant que** professeur, **je veux** voir les résultats de chaque étudiant (du test en ligne) **afin d**'adapter de manière adéquate ma méthode de travail.
-- [ ] ~~**En tant que** professeur, **je veux** voir un planning avec mes disponibilités (visible par les futur clients) , modifiable (uniquement) par moi **afin d**'informer mes clients de mes disponibilités.~~
