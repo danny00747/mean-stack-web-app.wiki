@@ -42,7 +42,7 @@ There can be many variables in the application such as “id”, “pid”, “u
     <a><img width="480" height="330" src="https://lh5.googleusercontent.com/VmLyyGH7dGxUOl60h97Lr57F7dcnDD8DmUMCZTD28BKivVI51BLPIqL0RmcxMPsmgXgvAqY8WcQ-Jyv5FhRiCBueX9Wj0HSCBhE-_SvrDdA6_wvDmtMSizlRsHNvTJHuy36LG47lstLpTqLK" alt="IDOR attack" /></a>
 </h3>
 
-   * IDOR vulnerability with direct reference to database objects attack scenarios****
+   * **IDOR vulnerability with direct reference to database objects attack scenarios**
 
 **Scenario #1**: For example, a user on our website wants to updating their username using the /users/123 endpoint. However, the user whose id is 123 can also access other orders by simply changing the order id. This is the simplest scenario, but there are many other techniques to exploit an IDOR vulnerability.
 
@@ -52,7 +52,7 @@ There can be many variables in the application such as “id”, “pid”, “u
 
 Based on this, an attacker can build a collection of valid ID  and write a script to get users from user-00000 to user-99.
 
-  * IDOR vulnerability with direct reference to static files attack scenario
+  * **IDOR vulnerability with direct reference to static files attack scenario**
 
 DOR vulnerabilities often arise when sensitive resources are located in static files on the server-side filesystem. 
 
@@ -62,7 +62,7 @@ DOR vulnerabilities often arise when sensitive resources are located in static f
 
 In this situation, an attacker can simply modify the filename to retrieve a transcript created by another user and potentially obtain user credentials and other sensitive data.
 
-### Broken Access Control remediation
+### Broken Access Control Remediation
 
 There are several access control models, such as : 
 
@@ -71,11 +71,23 @@ There are several access control models, such as :
 - Permission Based Access Control
 - Discretionary Access Control
 
-When developing application, we chose to work the **Role based Access Control** based on the application's requirements.
+When developing the application, we chose to work the **Role based Access Control** based on our application's requirements.
 
 Remediating of access control vulnerabilities involved changes to the functionality of application code. These changes were about implementing server-side checks to ensure that the users attempting to access or modify data have rights to access or modify the data, and changing default behavior to deny access/modification unless access is explicitly granted. 
 
-To implement role-based access control in our application, we needed to have users in our application whom are granted access to certain resources based on their roles. To tackle the implementation of an **RBAC** we used a package from npm called **`accesscontrol`**
+To implement role-based access control in our application, we needed to have users whom are granted access to certain resources based on their roles. To tackle the implementation of an **RBAC** we used a package from npm called **`accesscontrol`**
+
+Each user have a specific role and that’s very important. To meet the application's requirements, we have just three roles as specified in the enum property, permissions for each role. Mongoose provides a handy default property that enables us specify what the default value for a field should be if one isn’t specified when a user is created.
+
+Users's roles are defined in this file [here](https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/models/users.js "user model"). We defined what fields should be allowed to get stored in the database for each user and also what type of value each field should have. 
+
+- **Creating roles with AccessControl** 
+
+In [this](https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/controllers/roles.js "user roles") file, we created specific roles and define permissions on each role for accessing resources. All roles and permissions were created using the **Accesscontrol** package, it provides some handy methods for creating roles and defining what actions can be performed by each role, the grant method is used to create a role while methods such as **readAny**, **updateAny**, **deleteAny**, etc… are called action attributes because they define what actions each role can perform on a resource.
+
+- **Testing the RBAC implementation**
+
+
 
 ## Sensitive Data Exposure
 
