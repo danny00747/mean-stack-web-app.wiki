@@ -48,9 +48,9 @@ There can be many variables in the application such as “id”, “pid”, “u
 
 **Scenario #2**: Imagine an our application exposing a service accepting users's ID in order to return the user information and for which the format/pattern of the user ID is the following:
 
-`user-00000, user-00001, user-00002`
+`user-000, user-001, user-002`
 
-Based on this, an attacker can build a collection of valid ID  and write a script to get users from user-00000 to user-99.
+Based on this, an attacker can build a collection of valid ID  and write a script to get users from `user-000` to `user-099`.
 
   * **IDOR vulnerability with direct reference to static files attack scenario**
 
