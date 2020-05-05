@@ -28,4 +28,4 @@
 
 ## Cross Site Scripting
 
-## Strict-Transport-Security
+## Strict Transport Security
