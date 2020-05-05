@@ -10,8 +10,9 @@
 5. [Referrer Policy](#Referrer-Policy)
 6. [Hide Powered By](#Hide-Powered-By)
 7. [Cross Site Scripting](#Cross-Site-Scripting)
-8. [Strict Transport Security](#Strict-Transport-Security)
-9. [Insufficient Logging And Monitoring](#SInsufficient-Logging-And-Monitoring)
+8. [Strict Transport Security](#Strict-Transport-Security) 
+9. [X Frame Options](#X-Frame-Options)
+10. [Insufficient Logging And Monitoring](#SInsufficient-Logging-And-Monitoring)
 
 ---
 
@@ -31,5 +32,7 @@
 ## Cross Site Scripting
 
 ## Strict Transport Security
+
+## X Frame Options
 
 ## Insufficient Logging And Monitoring
