@@ -87,7 +87,33 @@ In [this](https://github.com/danny00747/mean-stack-web-app/blob/master/server-si
 
 - **Testing the RBAC implementation**
 
+We used Postman to test our application, it provides handy tools that we can use to send requests to an API. First of all, let’s create a user with a basic role:
 
+<h1 align="center">
+    <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac2.png" alt="rbac" /></a>
+</h1>
+
+In the image above, we use Postman to send a request to our Node API to create a new user with a basic role, the response contains the created user details along with an access token, which will be sent along in the header when making a request to any secure route, so make sure you store that token somewhere.
+
+Let’s try and access one of the secure routes, specifically the route that allows a user to retrieve all existing users. It is expected that the user wouldn’t be granted access to that route because they have a role with insufficient permissions. Once again we used Postman to test this:
+
+<h1 align="center">
+    <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac1.PNG" alt="rbac" /></a>
+</h1>
+
+As you can see above, a message is sent when the user tries to access that route because they don’t have enough permission attributed to their role to perform the required action there. Lastly, create a new user with an admin role and then try accessing any of the restricted routes.
+
+<h1 align="center">
+    <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac3.png" alt="rbac" /></a>
+</h1>
+
+And then let’s try accessing the route to get the information of all users that have signed up:
+
+<h1 align="center">
+    <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac4.png" alt="rbac" /></a>
+</h1>
+
+As we can see, the user was allowed to access the route and was able to get the details of all existing users. You can go ahead and play around by creating more restricted routes, roles, and users.
 
 ## Sensitive Data Exposure
 
