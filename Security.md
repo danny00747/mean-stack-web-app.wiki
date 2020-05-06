@@ -295,9 +295,18 @@ And here’s how it would appear on your page:
 
 Suddenly, a malicious JavaScript file was executed just because you visited a URL! That’s not good.
 
+### XSS attack prevention
 
+It’s relatively easy for browsers to detect simple XSS. In the example above, browsers could choose not to execute the JavaScript inside a `<script>` tag if it matches what’s in the query string. Some browsers do this detection by default, but some don’t. So we added the HTTP **X-XSS-Protection** response header which is a feature of Internet Explorer, Chrome and Safari that stops pages from loading when they detect reflected cross-site scripting (XSS) attacks.
 
+```js 
+// Sets "X-XSS-Protection: 1; mode=block".
+app.use(helmet.xssFilter())
+```
 
+Although these protections are largely unnecessary in modern browsers (like those mentioned above) when sites implement a strong **Content-Security-Policy** that disables the use of inline JavaScript ('unsafe-inline') that we already covered in this security report. But we added this header to provide protections for users of older web browsers that don't yet support CSP.
+
+> `mode=block` means the browser will prevent rendering of the page if an attack is detected.
 
 
 ## Strict Transport Security
