@@ -183,9 +183,26 @@ The nastiest attack is probably cross-site scripting (XSS), which is when a hack
 
 There are other things attackers can do, even if they can’t execute JavaScript. For example, if he could put a tiny, transparent 1x1 image on your site, He could get a pretty good idea of how much traffic your site gets. If he could get a vulnerable browser plugin like Flash to run, He could exploit its flaws and do things you don’t want!
 
+### What did we put in place to prevent such attacks ? 
 
+One of the tricky things about these injection attacks is that the browser doesn’t know what’s good and what’s bad. How can it tell the difference between a legitimate JavaScript file and a malicious one? In many cases, it can’t… unless you’ve defined a Content Security Policy.
 
+Configuring `Content-Security-Policy` involves adding the `Content-Security-Policy` HTTP header to a web page and giving it values to control resources the user agent is allowed to load for that page. For example, a page that uploads and displays images could allow images from anywhere, but restrict a form action to a specific endpoint. A properly designed Content Security Policy helps protect a page against a cross site scripting attack.
 
+Our policy was to allow only resources needed by our application such as styles from `https://fonts.googleapis.com`. We set a header that looks like this:
+
+```js
+app.use(helmet.contentSecurityPolicy({
+    directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", 'https://fonts.googleapis.com']
+   }
+}));
+```
+
+This effectively tells the browser “only load things that are from my own domain”. If you’re running `https://devwebapp.herokuapp.com` and a user tries to load `https://devwebapp.herokuapp.com/static/index.js`, it’ll work just fine. But if a user tries to load `http://evil.com/evil.js`, it won’t load at all!
+
+The `defaultSrc` policy directive is a fallback for other resource types when they don't have policies of their own such as `scriptSrc` & `imgSrc`. The `defaultSrc` directive will prevent inline scripts from running, as well as block the use of `eval()`. Now we’ve whitelisted `self` and `https://fonts.googleapis.com`. Our app will be able to load CSS from there, but nothing else. The app won’t even be able to load JavaScript or images from that URL, only stylesheets. 
 
 
 ## Referrer Policy
