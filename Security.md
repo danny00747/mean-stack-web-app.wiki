@@ -44,7 +44,7 @@ There can be many variables in the application such as “id”, “pid”, “u
 
    * **IDOR vulnerability with direct reference to database objects attack scenarios**
 
-**Scenario #1**: For example, a user on our website wants to updating their username using the /users/123 endpoint. However, the user whose id is 123 can also access other orders by simply changing the order id. This is the simplest scenario, but there are many other techniques to exploit an IDOR vulnerability.
+**Scenario #1**: For example, a user on our website wants to updating their account info using the /users/123 endpoint. However, the user whose id is 123 can also access other users profiles by simply changing the id. This is the simplest scenario, but there are many other techniques to exploit an IDOR vulnerability.
 
 **Scenario #2**: Imagine an our application exposing a service accepting users's ID in order to return the user information and for which the format/pattern of the user ID is the following:
 
@@ -75,9 +75,9 @@ When developing the application, we chose to work the **Role based Access Contro
 
 Remediating of access control vulnerabilities involved changes to the functionality of application code. These changes were about implementing server-side checks to ensure that the users attempting to access or modify data have rights to access or modify the data, and changing default behavior to deny access/modification unless access is explicitly granted. 
 
-To implement role-based access control in our application, we needed to have users whom are granted access to certain resources based on their roles. To tackle the implementation of an **RBAC** we used a package from npm called **`accesscontrol`**
+To implement role-based access control in our application, we needed to have users whom are granted access to certain resources based on their roles. To tackle the implementation of a **RBAC** we used a package from npm called **`accesscontrol`**
 
-Each user have a specific role and that’s very important. To meet the application's requirements, we have just three roles as specified in the enum property, permissions for each role. Mongoose provides a handy default property that enables us specify what the default value for a field should be if one isn’t specified when a user is created.
+Each user have a specific role and that’s very important to meet the application's requirements, we have just three roles as specified in the enum property, permissions for each role. Mongoose provides a handy default property that enables us specify what the default value for a field should be if one isn’t specified when a user is created.
 
 Users's roles are defined in this file [here](https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/models/users.js "user model"). We defined what fields should be allowed to get stored in the database for each user and also what type of value each field should have. 
 
@@ -87,13 +87,13 @@ In [this](https://github.com/danny00747/mean-stack-web-app/blob/master/server-si
 
 - **Testing the RBAC implementation**
 
-We used Postman to test our application, it provides handy tools that we can use to send requests to an API. First of all, let’s create a user with a basic role:
+We used Postman to test our application, it provides handy tools that we can use to send requests to an API. First of all, let’s authenticate a user with a student role:
 
 <h1 align="center">
     <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac2.png" alt="rbac" /></a>
 </h1>
 
-In the image above, we use Postman to send a request to our Node API to create a new user with a basic role, the response contains the created user details along with an access token, which will be sent along in the header when making a request to any secure route, so make sure you store that token somewhere.
+In the image above, we use Postman to send a request to our Node API to authenticate user with a student role, the response contains the user details along with a token, which will be sent along in the header when making a request to any secure route.
 
 Let’s try and access one of the secure routes, specifically the route that allows a user to retrieve all existing users. It is expected that the user wouldn’t be granted access to that route because they have a role with insufficient permissions. Once again we used Postman to test this:
 
@@ -101,7 +101,7 @@ Let’s try and access one of the secure routes, specifically the route that all
     <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac1.PNG" alt="rbac" /></a>
 </h1>
 
-As you can see above, a message is sent when the user tries to access that route because they don’t have enough permission attributed to their role to perform the required action there. Lastly, create a new user with an admin role and then try accessing any of the restricted routes.
+As you can see above, a message  and a **403** HTTP status is sent when the user tries to access that route because they don’t have enough permission attributed to their role to perform the required action there. Lastly, we authenticated user with an admin role and then try accessing any of the restricted routes.
 
 <h1 align="center">
     <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac3.png" alt="rbac" /></a>
@@ -113,7 +113,7 @@ And then let’s try accessing the route to get the information of all users tha
     <a><img width="700" height="420" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/rbac4.png" alt="rbac" /></a>
 </h1>
 
-As we can see, the user will a role of an admin was allowed to access the route and was able to get the details of all existing users. These restrictions are used on front end side of the application, a user can't have access to a page which contents are beyond their permissions. 
+As we can see, the user will a role of an admin was allowed to access the route and was able to get the details of all existing users. These kind of restrictions are used on front end side of the application to limit a user from accessing a page which contents are beyond their permissions. 
 
 ## Sensitive Data Exposure
 
@@ -121,7 +121,7 @@ As the name suggests, this security threat occurs when the web application doesn
 
 ### Sensitive Data Exposure Vulnerability 
 
-- Hardcoding data like tokens, secret keys, passwords in the source code.
+- Hardcoding data like tokens, secret keys, passwords and database's credentials in the source code.
 
 - Logging sensitive data in server logs.
 
