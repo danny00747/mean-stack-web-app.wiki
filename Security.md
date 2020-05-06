@@ -169,7 +169,7 @@ app.use(helmet.hsts({
 }))
 ```
 
-> For the moment the site is deployed on Heroku so out of the box the site is already in HTTPS but we added this header in case developers show another deploying option than Heroku. 
+> For the moment the site is deployed on Heroku so out of the box the site is already in HTTPS but we added this header in case developers want a deploying option other than Heroku. 
 
 ## DNS Prefetch Control
 
