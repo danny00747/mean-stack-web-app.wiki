@@ -147,13 +147,13 @@ As the name suggests, this security threat occurs when the web application doesn
 
 First, we needed to determine what data our site collects that could be considered sensitive. After a thorough study on that matter we decided information like email addresses, users's id, tokens, passwords, users's English level and finally phone numbers (if provided by the user) should all be considered sensitive information.
 
-One way to defend against attackers gaining access to sensitive data is through thorough review of the application code and environment. When we review applications, we focus particularly on the proper usage of secure cryptographic algorithms, safe storage of secret keys, transport security and identify any occurrences of missing cryptographic protection. 
+One way to defend against attackers gaining access to sensitive data is through thorough review of the application code and environment. When we reviewed the application, we focused particularly on the proper usage of secure cryptographic algorithms, safe storage of secret keys, transport security and identify any occurrences of missing cryptographic protection. 
 
 Here is some of the precautions we took : 
 
 1. **We store passwords using strong adaptive and salted hashing functions**. 
 
-To achieve that we used a npm library **`Bcrypt`**. Bcrypt allows us to choose the value of saltRounds, which gives us control over the cost of processing the data. The higher this number is, the longer it takes for the machine to calculate the hash associated with the password. It is important when choosing this value, to select a number high enough that someone who tries to find the password for a user by brute force, requires so much time to generate all the possible hash of passwords that does not compensate him. And on the other hand, it needed be small enough so as not to end the user’s patience when registering and logging in (this patience is not usually very high). By default, the saltRounds value is 10 but went with 20.
+To achieve that we used a npm library **`Bcrypt`**. Bcrypt allows us to choose the value of saltRounds, which gives us control over the cost of processing the data. The higher this number is, the longer it takes for the machine to calculate the hash associated with the password. It is important when choosing this value, to select a number high enough that someone who tries to find the password for a user by brute force, requires so much time to generate all the possible hash of passwords that does not compensate him. And on the other hand, it needed be small enough so as not to end the user’s patience when registering and logging in (this patience is not usually very high). By default, the saltRounds value is 10 but we went with 20.
 
 2. **Website only available via HTTPS**
 
@@ -171,13 +171,22 @@ app.use(helmet.hsts({
 
 > For the moment the site is deployed on Heroku so out of the box the site is already in HTTPS but we added this header in case developers show another deploying option than Heroku. 
 
-
-
-
-
 ## DNS Prefetch Control
 
-## Content Security Policy
+## Content Security Policy (CSP) 
+
+**CSP** is one of the main web-based security mechanisms which helps server administrators to reduce their risks caused by Cross-Site-Scripting (XSS) or code injection attacks. The CSP is nothing more than a policy that defines from where and to where a something can be loaded and fetched. A CSP compatible browser will then only execute scripts loaded in source files received from those `allowlisted` domains, ignoring all other script.
+
+### CSP Attacks
+
+The nastiest attack is probably cross-site scripting (XSS), which is when a hacker puts malicious JavaScript onto your page. If I can run JavaScript on your page, I can do a lot of bad things, from stealing authentication cookies to logging every user action.
+
+There are other things attackers can do, even if they can’t execute JavaScript. For example, if he could put a tiny, transparent 1x1 image on your site, He could get a pretty good idea of how much traffic your site gets. If he could get a vulnerable browser plugin like Flash to run, He could exploit its flaws and do things you don’t want!
+
+
+
+
+
 
 ## Referrer Policy
 
