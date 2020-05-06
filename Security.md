@@ -211,8 +211,30 @@ The **Referrer-Policy** HTTP header controls how much referrer information (sent
 
 ### What's a referrer?
 
-When a user clicks a link on one site, the origin, that takes them to another site, the destination site receives information about the origin the user came from. This is how people get metrics like those provided by Google Analytics on where their traffic came from. For example, if you click a link on `https://devwebapp.herokuapp.com/index.html` that takes you to `https://www.ephec.be`, Ephec’s servers will see `Referer: https://devwebapp.herokuapp.com`. This can have privacy implications—websites can see where users are coming from.
+When a user clicks a link on one site, the origin, that takes them to another site, the destination site receives information about the origin the user came from. This is how people get metrics like those provided by Google Analytics on where their traffic came from. For example, if you click a link on `https://devwebapp.herokuapp.com/index.html` that takes you to `https://www.ephec.be`, Ephec’s servers will see `Referer: https://devwebapp.herokuapp.com`. This can have privacy implications.
 
+### The referrer problem
+
+**Scenario #1**: If you are visiting a site that knows your identity (i.e. any site you're logged into), then this site may receive referrer URLs of other pages on the web that you have visited. For example, you may visit a web page about a particular medical condition, click a link on that page to a site that knows your identity, and now that site can associate your identity with having visited that particular medical webpage.
+
+### How did we fix this?
+
+We added the Referrer-Policy header on our server to control what information is sent through the Referer header. This referer header lets us know where the inbound visitor came from, and is really handy, but there are cases where we may want to control or restrict the amount of information present in this header like the path or even whether the header is sent at all. 
+
+The Referrer Policy is issued via a HTTP response header with the same name, Referrer-Policy, and can contain many values such as `same-origin`, `no-referrer-when-downgrade`, `strict-origin-when-cross-origin`,`strict-origin`.  
+
+We went the strict-origin-when-cross-origin. It will not allow any information to be sent when a scheme downgrade happens (the user is navigating from HTTPS to HTTP). Here is an example : 
+
+<table>
+<thead>
+<tr><th>Source</th><th>Destination</th><th>Referrer</th></tr></thead>
+<tbody>
+<tr><td>https://devwebapp.herokuapp.com/blog1</td><td>https://devwebapp.herokuapp.com/blog2</td><td>https://devwebapp.herokuapp.com/blog1</td></tr>
+<tr><td>https://devwebapp.herokuapp.com/blog1</td><td>https://facebook.com</td><td>https://devwebapp.herokuapp.com</td></tr>
+<tr><td>https://devwebapp.herokuapp.com/blog1</td><td>http://devwebapp.herokuapp.com/blog2</td><td>NULL</td></tr>
+<tr><td>https://devwebapp.herokuapp.com/blog1</td><td>http://facebook.com</td><td>NULL</td></tr>
+</tbody>
+</table>
 
 
 ## Hide Powered By
