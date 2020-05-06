@@ -221,9 +221,16 @@ When a user clicks a link on one site, the origin, that takes them to another si
 
 We added the Referrer-Policy header on our server to control what information is sent through the Referer header. This referer header lets us know where the inbound visitor came from, and is really handy, but there are cases where we may want to control or restrict the amount of information present in this header like the path or even whether the header is sent at all. 
 
-The Referrer Policy is issued via a HTTP response header with the same name, Referrer-Policy, and can contain many values such as `same-origin`, `no-referrer-when-downgrade`, `strict-origin-when-cross-origin`,`strict-origin`.  
+The Referrer Policy is issued via a HTTP response header with the same name, Referrer-Policy, and can contain many directives such as `same-origin`, `no-referrer-when-downgrade`, `strict-origin-when-cross-origin`,`strict-origin`.  
 
-We went the strict-origin-when-cross-origin. It will not allow any information to be sent when a scheme downgrade happens (the user is navigating from HTTPS to HTTP). Here is an example : 
+We went with the **strict-origin-when-cross-origin**. It will not allow any information to be sent when a scheme downgrade happens (the user is navigating from HTTPS to HTTP). 
+
+```js
+// Sets "Referrer-Policy: strict-origin-when-cross-origin".
+app.use(helmet.referrerPolicy({ policy: 'strict-origin-when-cross-origin'}))
+```
+
+Here is an example : 
 
 <table>
 <thead>
@@ -236,8 +243,27 @@ We went the strict-origin-when-cross-origin. It will not allow any information t
 </tbody>
 </table>
 
-
 ## Hide Powered By
+
+The **X-Powered-By** header gives information on the technology that's supporting the Web Server. With typical values like ASP.NET or PHP/5.4.0, this is another piece of information that we can remove from public display.
+
+### The attack
+
+Hackers can exploit known vulnerabilities in Express and Node if they know you’re using it. Express (and other web technologies like PHP) set an X-Powered-By header with every request, indicating what technology powers the server. Express, for example, sets this, which is a dead giveaway that your server is powered by Express.
+
+A hacker can use this information to their advantage. If they know of a vulnerability in Express or Node and they see your site is Express-powered, they can be more targeted.
+
+### How did we fix this ? 
+
+The fix is to simply remove the header.
+
+To be fair, if a determined hacker doesn’t see this header, they won’t suddenly give up. They could look for other clues to find out that you’re using Node, or they could simply try a bunch of attacks and see if any of them work. It's important to note omitting this header doesn’t mean that nobody can exploit vulnerabilities; it may slow him down slightly or discourage a lazy hacker.
+
+There is also a slight performance benefit when removing this header because fewer bytes need to be sent.
+
+```js
+app.disable('x-powered-by')
+```
 
 ## Cross Site Scripting
 
