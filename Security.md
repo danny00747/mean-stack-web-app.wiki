@@ -173,9 +173,9 @@ app.use(helmet.hsts({
 
 ## DNS Prefetch Control
 
-## Content Security Policy (CSP) 
+## Content Security Policy
 
-**CSP** is one of the main web-based security mechanisms which helps server administrators to reduce their risks caused by Cross-Site-Scripting (XSS) or code injection attacks. The CSP is nothing more than a policy that defines from where and to where a something can be loaded and fetched. A CSP compatible browser will then only execute scripts loaded in source files received from those `allowlisted` domains, ignoring all other script.
+**Content Security Policy (CSP)** is one of the main web-based security mechanisms which helps server administrators to reduce their risks caused by Cross-Site-Scripting (XSS) or code injection attacks. The CSP is nothing more than a policy that defines from where and to where a something can be loaded and fetched. A CSP compatible browser will then only execute scripts loaded in source files received from those `allowlisted` domains, ignoring all other script.
 
 ### CSP Attacks
 
@@ -206,6 +206,14 @@ The `defaultSrc` policy directive is a fallback for other resource types when th
 
 
 ## Referrer Policy
+
+The **Referrer-Policy** HTTP header controls how much referrer information (sent via the Referer header) should be included with requests.
+
+### What's a referrer?
+
+When a user clicks a link on one site, the origin, that takes them to another site, the destination site receives information about the origin the user came from. This is how people get metrics like those provided by Google Analytics on where their traffic came from. For example, if you click a link on `https://devwebapp.herokuapp.com/index.html` that takes you to `https://www.ephec.be`, Ephec’s servers will see `Referer: https://devwebapp.herokuapp.com`. This can have privacy implications—websites can see where users are coming from.
+
+
 
 ## Hide Powered By
 
