@@ -17,9 +17,9 @@
 ---
 
 ## Security Report Summary by [securityheaders.com](https://securityheaders.com "security report")
-<h3 align="center">
+<h1 align="center">
     <a><img width="700" height="220" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/secu-report.jpg" alt="IDOR attack" /></a>
-</h3>
+</h1>
 
 
 
