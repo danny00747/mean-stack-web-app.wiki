@@ -13,6 +13,8 @@
 
 ## Unit Tests
 
+There are none simply because of how the API is implemented. For instance we have a user entity in our application, we could have created a service or function that returns specifically a list of all users without interacting with a database at all but we didn't. What we did instead is have that function that returns a list of all users communicate directly with the database which means we can't unit test that function because this function is tightly coupling to the database. 
+
 ## Integration Tests
 
 Integration tests code coverage available [here](https://test-coverage.netlify.app/ "test coverage")
