@@ -56,7 +56,7 @@ Istanbul is a great JavaScript test coverage tool that helped us add some covera
 
 Few changes had to be made to the app before running tests:
 
-**Step 1**: Make the app.js file exportable.
+**Step 1**: Make [app.js](https://github.com/danny00747/mean-stack-web-app/blob/master/app.js "app.js") exportable.
 
 **Step 2**: Add environment configurations for various environments.
 
