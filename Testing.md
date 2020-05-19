@@ -27,7 +27,7 @@ Node.js running endpoints are the prereqs and here are some tools we used:
 
 **`npm install mocha --save-dev`**
 
-Mocha is a JavaScript test framework that runs in the browser and on Node.js. One of the major features of Mocha is its ability to make asynchronous testing simple and fun, allowing for flexible and accurate reporting.
+**Mocha** is a JavaScript test framework that runs in the browser and on Node.js. One of the major features of Mocha is its ability to make asynchronous testing simple and fun, allowing for flexible and accurate reporting.
 
 - **Chai**
 
@@ -35,7 +35,7 @@ Mocha is a JavaScript test framework that runs in the browser and on Node.js. On
 
 **`npm install chai-http --save-dev`**
 
-Chai shines on the freedom of choosing the interface we prefer: **should**, **expect**, **assert** they are all available. We personally used _**should**_ for integration Tests cause it works well with nest objects. Lastly Chai HTTP addon allows Chai library to easily use assertions on HTTP requests which suits our needs.
+**Chai** shines on the freedom of choosing the interface we prefer: **should**, **expect**, **assert** they are all available. We personally used _**should**_ for integration Tests cause it works well with nest objects. Lastly Chai HTTP addon allows Chai library to easily use assertions on HTTP requests which suits our needs.
 
 - **Istanbul**
 
@@ -67,5 +67,9 @@ E2E tests live demo [here](https://www.youtube.com/watch?v=mJZop5IRazU&feature=y
 
 **`npm install --save-dev puppeteer`**
 
-Puppeteer is a Node library which provides a high-level API to control Chrome or Chromium. It runs headless by default, but can be configured to run full non-headless Chrome or Chromium which helps while debugging.
+**Puppeteer** is browser automation Node library which provides a high-level API to control Chrome or Chromium. It runs headless by default, but can be configured to run full non-headless Chrome or Chromium which helps while debugging.
+
+Puppeteer enables us to control a Chrome and execute common actions, much like in a real browser - _programmatically_, through a decent API. Put simply, it’s a super useful and easy tool for automating, testing and scraping web pages over a headless mode or headful either.
+
+It's important to note that Puppeteer is not a testing tool. It doesn't come with built in testing assertions, it's just a tool for controlling the browser. But if it's used along with real testing tools such as Mocha & Chai, we get a really interesting framework that allows us to test our app as if it was being used by a user. In another words the combination of Puppeteer, Mocha & Chai helps us test our app from the user's perspective.
 
