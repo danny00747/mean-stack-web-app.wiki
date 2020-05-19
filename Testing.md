@@ -45,6 +45,13 @@ Node.js running endpoints are the prereqs and here are some tools we used:
 
 Istanbul is a great JavaScript test coverage tool that helped us add some coverage to our mocha tests. 
 
+- **Mochawesome**
+
+**`npm install --save-dev mochawesome`**
+
+**Mochawesome** is a custom reporter for use with the Javascript testing framework. All our tests report we made by the Mochawesome library. 
+
+
 ### Getting started
 
 Few changes had to be made to the app before running tests:
