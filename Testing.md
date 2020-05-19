@@ -3,12 +3,16 @@
 <table>
   <thead>
     <tr>
-      <th><a href="#Integration-Test">Integration Test</a></th>
-      <th><a href="#End-to-End-Test">End to End Test</a></th>
+      <th><a href="#Integration-Tests">Integration Tests</a></th>
+      <th><a href="#End-to-End-Tests">End to End Tests</a></th>
    </tr>
   </thead>
 </table>
 
-## Integration Test
+## Integration Tests
 
-## End to End Test
+### Prerequisites & Tools
+
+## End to End Tests
+
+### Prerequisites & Tools
