@@ -55,9 +55,9 @@ npm install mongoose
 
 ### MongoDB and Mongoose Connection
 
-Mongoose opens a pool of five reusable connections when it connects to a MongoDB database. This pool of connections is shared among all requests. Five is the default number; you can increase or decrease the connection options if you need to.
+Mongoose opens a pool of five reusable connections when it connects to a MongoDB database. This pool of connections is shared among all requests. Five is the default number; you can increase or decrease the connection options if you need to but we went to the default number. 
 
-Opening and closing connections to databases can take a little bit of time, especially if your database is on a separate server or service. It’s best to run these operations only when you need to. The best practice is to open the connection when your application starts and to leave it open until your  application  restarts  or  shuts  down.  This  approach  is  the  one we chose to take. 
+Opening and closing connections to databases can take a little bit of time, especially if your database is on a separate server or service. It’s best to run these operations only when you need to. The best practice is to open the connection when your application starts and to leave it open until your  application  restarts  or  shuts  down.  This  approach  is  the one we chose to take. 
 
 ### Setting Up The Connection File
 
@@ -95,9 +95,9 @@ The _**mongoose.connect()**_ tells Mongoose to use its new internal **URLparser*
 
 ### Monitoring The Connection With Mongoose Connection Events
 
-So how do you know that your connection is working correctly? The answer lies in connection events.
+So how do we know that our connection is working correctly? The answer lies in connection events.
 
-Mongoose  publishes  events  based  on  the  status  of  the  connection,  and  these  events are easy to hook into so that you can see what’s going on. You’ll use events to see when the connection is made, when there’s an error, and when the connection is disconnected. When any one of these events occurs, you’ll log a message to the console. The following code snippet shows the required code:
+Mongoose publishes events based on the status of the connection, and these events are easy to hook into so that we can see what’s going on. We used events to see when the connection is made, when there’s an error, and when the connection is disconnected. When any one of these events occurs, we log a message to the console. The following code snippet shows the required code:
 
 ```js
 // Monitors for a successful connection through Mongoose
@@ -119,11 +119,11 @@ mongoose.connection.on('disconnected', () => {
 ### Closing A Mongoose Connection
 Closing the Mongoose connection when the application stops is as much a part of best practices as opening the connection when it starts. The connection has two ends: one in your application and one in MongoDB. MongoDB needs to know when you want to close the connection so that it doesn’t keep redundant connections open.
 
-To monitor when the application stops, you need to listen to the Node.js process for an event called **SIGINT**
+To monitor when the application stops, we needed to listen to the Node.js process for an event called **SIGINT**
 
 ### Listening for SIGINT on Windows
 
-**SIGINT** is an operating system–level signal that fires on UNIX-based systems such as Linux and macOS. It also fires on some later versions of Windows. If you’re running on Windows and the disconnection events don’t fire, you can emulate them. If you need to emulate this behavior on Windows, first add a new npm package, **readline**, to your application. As always, use the npm install command in the command line like this:
+**SIGINT** is an operating system–level signal that fires on UNIX-based systems such as Linux and macOS. It also fires on some later versions of Windows. If you’re running on Windows and the disconnection events don’t fire, so we had emulate them. To emulate this behavior on Windows, we first added a new npm package, **readline**, to our application. As always, we used the npm install command in the command line like this:
 
 ```bash 
 npm install --save readline
@@ -142,13 +142,13 @@ if (process.platform === 'win32') {
 ```
 This code emits the **SIGINT** signal on Windows machines, allowing us to capture it and gracefully close down anything else you need to before the process ends.
 
-Since we used `nodemon` to automatically restart the application, we also needed to listen to a second event on the Node process: **SIGUSR2**. Heroku uses a different event, **SIGTERM**, so we needed to listen for that event as well.
+Since we use `nodemon` to automatically restart the application, we also needed to listen to a second event on the Node process: **SIGUSR2**. Heroku uses a different event, **SIGTERM**, so we needed to listen for that event as well.
 
 ### Capturing The Process Termination Events
 
 Capturing these events prevents the default behavior from happening. We need to make sure that we manually restart the behavior required after closing the Mongoose connection.
 
-To do this, we needed three event listeners and one function to close the database connection. Closing the database is an  asynchronous activity, so we needed to pass through whatever function is required to restart or end the Node  process as a callback. While we were at it, we chose to display a message to the console confirming that the connection  is closed and the reason why. We wrapped all this in a function called `gracefulShutdown` in the database config file:
+To do this, we needed three event listeners and one function to close the database connection. Closing the database is an  asynchronous activity, so we needed to pass through whatever function is required to restart or end the Node process as a callback. While we were at it, we chose to display a message to the console confirming that the connection is closed and the reason why. We wrapped all this in a function called `gracefulShutdown` in the database config file:
 
 ```js
 
@@ -159,7 +159,7 @@ const gracefulShutdown = (msg, callback) => {
     });
 };
 ```
-You need to call this function when the application terminates or when `nodemon` restarts it. The following code snippet shows the two event listeners you need to add to the database config file for this to happen:
+This function is called when the application terminates or when `nodemon` restarts it. The following code snippet shows the two event listeners you need to add to the database config file for this to happen:
 
 ```js
 process.once('SIGUSR2', () => {
@@ -178,13 +178,11 @@ process.on('SIGTERM', () => {
     });
 });
 ```
-Now when the  application terminates, it gracefully closes the Mongoose connection before it ends. Similarly, when `nodemon` restarts the application due to changes in the source files, the application closes the current Mongoose connection first. The `nodemon` listener is using _**process.once**_ as opposed to **_process.on_**, as you want to listen for the **SIGUSR2** event only once. `nodemon` also listens for the same event, and you don’t want to capture it each time, preventing nodemon from working. 
-
-It’s important to manage opening and closing your database connections properly in every application you create. If you use an environment with different process termination  signals, you should ensure that you listen to them all.
+Now when the  application terminates, it gracefully closes the Mongoose connection before it ends. Similarly, when `nodemon` restarts the application due to changes in the source files, the application closes the current Mongoose connection first. The `nodemon` listener is using _**process.once**_ as opposed to **_process.on_**, as we want to listen for the **SIGUSR2** event only once. `nodemon` also listens for the same event, and we didn't want to capture it each time, preventing nodemon from working. 
 
 ### Complete Connection File
 
-That’s quite a lot of stuff in to the database config file, so take a moment to recap. So far, you’ve : 
+That’s quite a lot of stuff in to the database config file, so take a moment to recap. So far, we’ve : 
 
 * Defined a database connection strings
 * Opened a Mongoose connection at application startup
@@ -323,3 +321,12 @@ userSchema.plugin(uniqueValidator);
 
 module.exports = mongoose.model('User', userSchema);
 ```
+
+The application doesn’t interact with the schema directly when working with data; data interaction is done through models. In Mongoose, a model is a compiled version of the schema. When it’s compiled, a single instance of the model maps directly to a single document in your database. It’s through this direct one-to-one relationship that the model can create, read, save, and delete data. 
+
+Compiling a Mongoose model from a schema is a simple one-line task : 
+```js
+mongoose.model('User', userSchema);
+```
+
+
