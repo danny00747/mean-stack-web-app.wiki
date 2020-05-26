@@ -140,11 +140,11 @@ src/
     |    ├──reviews.service.ts
     |    └──validate.service.ts
     |   
-    └──app.component.css 
+    ├──app.component.css 
     |
-    └──app.component.html 
+    ├──app.component.html 
     |
-    └──app.component.ts 
+    ├──app.component.ts 
     |
     └──app.module.ts
 ``` 
