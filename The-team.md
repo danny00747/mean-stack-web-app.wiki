@@ -18,7 +18,7 @@ describe what each member of the team did ....
          </tr>
          <tr>
              <td>Set up the angular app with basic pages </td>
-             <td>Added pagination some pages </td>
+             <td>Added pagination on some pages </td>
              <td>Added flash messages on page that needed them </td>   
         </tr>
         <tr>
