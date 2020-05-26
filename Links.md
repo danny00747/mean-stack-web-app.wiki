@@ -57,6 +57,8 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
 - https://www.npmjs.com/package/accesscontrol
 - https://www.npmjs.com/package/ngx-pagination
 - https://www.chartjs.org/docs/latest/
-- 
+- https://github.com/adamgruber/mochawesome
+- https://github.com/danielgtaylor/aglio
+- https://apiblueprint.org/
 
 
