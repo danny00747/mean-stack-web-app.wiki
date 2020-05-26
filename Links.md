@@ -52,5 +52,11 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
 - https://mochajs.org/
 - https://helmetjs.github.io/
 - http://www.passportjs.org/packages/passport-jwt/
+- https://mongoosejs.com/docs/api.html
+- https://istanbul.js.org/
+- https://www.npmjs.com/package/accesscontrol
+- https://www.npmjs.com/package/ngx-pagination
+- https://www.chartjs.org/docs/latest/
+- 
 
 
