@@ -38,7 +38,7 @@ In simple words, you can say that - Mongo DB is a document-oriented database. It
     <a><img width="600" height="290" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/mongoose.PNG" alt="review collection" /></a>
 </h3>
 
-You could connect your application directly to MongoDB and have the two interact by using the native driver. Although the native MongoDB driver is powerful, it isn’t particularly easy to work with. It also doesn’t offer a built-in way of defining and maintaining data structures. **Mongoose** exposes most of the functionality of the native driver, but in a more convenient way, designed to fit into the flow of application development.
+We could have connected our application directly to MongoDB and have the two interact by using the native driver. Although the native MongoDB driver is powerful, it isn’t particularly easy to work with. It also doesn’t offer a built-in way of defining and maintaining data structures. **Mongoose** exposes most of the functionality of the native driver, but in a more convenient way, designed to fit into the flow of application development.
 
 Where Mongoose really excels is in the way it enables you to define data structures and models, maintain them, and use them to interact with your database, all from the comfort  of  your  application  code.  As  part  of  this  approach,  Mongoose  includes  the ability to add validation to your data definitions, meaning that you don’t have to write validation  code  in  every  place  in  your  application  where  you  send  data  back  to  the database.
 
@@ -52,10 +52,6 @@ Mongoose is available as an **npm module**. The easiest  way  to  install an `np
 ```bash 
 npm install mongoose
 ```
-
-### Adding a Mongoose connection to the application
-
-At this stage, you’ll connect the application to a database. You haven’t created a data-base yet, but that doesn’t matter, because MongoDB creates a database when you first try to use it. This can seem a little odd, but for putting an application together, it’s a great advantage: you don’t need to leave the application code to mess around in a different environment.
 
 ### MongoDB and Mongoose Connection
 
@@ -144,15 +140,15 @@ if (process.platform === 'win32') {
 }
 
 ```
-This code emits the **SIGINT** signal on Windows machines, allowing you to capture it and gracefully close down anything else you need to before the process ends.
+This code emits the **SIGINT** signal on Windows machines, allowing us to capture it and gracefully close down anything else you need to before the process ends.
 
-If you’re using `nodemon` to automatically restart the application, you’ll also have to listen to a second event on  the  Node process: **SIGUSR2**. Heroku uses a different event, **SIGTERM**, so you need to listen for that event as well.
+Since we used `nodemon` to automatically restart the application, we also needed to listen to a second event on the Node process: **SIGUSR2**. Heroku uses a different event, **SIGTERM**, so we needed to listen for that event as well.
 
 ### Capturing The Process Termination Events
 
-Capturing  these  events  prevents  the  default  behavior  from  happening.  You  need  to make  sure  that  you  manually  restart  the  behavior  required  (after  closing  the  Mongoose connection, of course).
+Capturing these events prevents the default behavior from happening. We need to make sure that we manually restart the behavior required after closing the Mongoose connection.
 
-To do this, you need three event listeners and one function to close the database connection.  Closing  the  database  is  an  asynchronous  activity,  so  you  need  to  pass through  whatever  function  is  required  to  restart  or  end  the  Node  process  as  a  callback. While you’re at it, you can output a message to the console confirming that the connection  is  closed  and  the  reason  why.  You  can  wrap  all  this  in  a  function  called `gracefulShutdown` in the database config file:
+To do this, we needed three event listeners and one function to close the database connection. Closing the database is an  asynchronous activity, so we needed to pass through whatever function is required to restart or end the Node  process as a callback. While we were at it, we chose to display a message to the console confirming that the connection  is closed and the reason why. We wrapped all this in a function called `gracefulShutdown` in the database config file:
 
 ```js
 
@@ -184,7 +180,7 @@ process.on('SIGTERM', () => {
 ```
 Now when the  application terminates, it gracefully closes the Mongoose connection before it ends. Similarly, when `nodemon` restarts the application due to changes in the source files, the application closes the current Mongoose connection first. The `nodemon` listener is using _**process.once**_ as opposed to **_process.on_**, as you want to listen for the **SIGUSR2** event only once. `nodemon` also listens for the same event, and you don’t want to capture it each time, preventing nodemon from working. 
 
-It’s  important  to  manage  opening  and  closing  your  database  connections properly in every application you create. If you use an environment with different  process  termination  signals,  you  should  ensure  that  you  listen to them all.
+It’s important to manage opening and closing your database connections properly in every application you create. If you use an environment with different process termination  signals, you should ensure that you listen to them all.
 
 ### Complete Connection File
 
@@ -199,7 +195,7 @@ That’s quite a lot of stuff in to the database config file, so take a moment t
 
 All models in the database can be found in the [**API documentation**](https://danny00747.github.io/mean-stack-web-app/ "api doc").  
 
-When you talk about modeling data, you’re describing how you want the data to be structured. In your application,  you  could  create  and  manage  the  definitions  manually  and  do  the  heavy  lifting  yourself,  or  you  could  use  **Mongoose** and  let  it  do  the hard work.
+When we talk about modeling data, we’re describing how we want the data to be structured. In our application, we could  have created and managed the definitions manually and did the heavy lifting ourselves, but we used **Mongoose** and let it do the hard work.
 
 ### What is Mongoose and how does it work?
 
@@ -220,3 +216,110 @@ One final definition is for models. A model is the compiled version of a schema.
 
 
 ## Mongoose Schemas
+
+In our application we have 3 schemas in other words, we have 3 entities :
+
+-  **Question Entity**
+
+```js
+const questionSchema = new mongoose.Schema({
+
+    type: {
+        type: String,
+        required: true,
+        enum: ["multiple", "boolean", "fill in"]
+    },
+    question: {
+            type: String,
+            required: true,
+        },
+    answers: [
+        {
+            option: {
+                type: String,
+                required: true
+            },
+            isCorrect: {
+                type: String,
+                required: true,
+                default: false
+            }
+        }
+    ]
+});
+
+questionSchema.plugin(uniqueValidator);
+module.exports = mongoose.model('Question', questionSchema, 'questions');
+```
+
+-  **Review Entity**
+
+Reviews are sub-documents of the user document. Which means reviews have a many to one relationship with the user document.
+
+```js
+const reviewSchema = new mongoose.Schema({
+    author: {
+        type: String,
+        required: true
+    },
+    rating: {
+        type: Number,
+        required: true,
+        min: 0,
+        max: 10
+    },
+    reviewText: {
+        type: String,
+        required: true
+    },
+    created: {
+        type: String
+    },
+    updated: {
+        type: String
+    }
+});
+```
+
+- **User Entity**
+
+```js
+const userSchema = new mongoose.Schema({
+    username: {
+        type: String,
+        require: true,
+        unique: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true,
+        match: /[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?/
+    },
+    password: {
+        type: String,
+        require: true
+    },
+    score: {
+        type: Number,
+        default: 0,
+        min: 0,
+        max: 10
+    },
+    level: {
+        type: String,
+        default : "A1",
+        enum: ["A1", "A2", "B1", "B2", "C1", "C2"]
+    },
+    role: {
+        type: String,
+        default: 'student',
+        enum: ["student", "teacher", "admin"]
+    },
+    reviews: [reviewSchema]
+});
+
+userSchema.plugin(uniqueValidator);
+
+module.exports = mongoose.model('User', userSchema);
+```
