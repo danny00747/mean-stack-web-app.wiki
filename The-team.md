@@ -19,12 +19,12 @@ describe what each member of the team did ....
          <tr>
              <td>Set up the angular app with basic pages </td>
              <td>Added pagination some pages </td>
-             <td></td>   
+             <td>Added flash messages on page that needed them </td>   
         </tr>
         <tr>
-             <td>Read a specific question</td>
-             <td>/question/:questionId</td>
-             <td>https://webapp.com/api/question/123</td>  
+             <td>Added a RBAC</td>
+             <td>Added dynamic multiple question ui</td>
+             <td>Added user's level and score feature in backend</td>  
          </tr>
          <tr>
              <td>Update a specific question</td>
