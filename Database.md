@@ -61,7 +61,7 @@ Opening and closing connections to databases can take a little bit of time, espe
 
 ### Setting Up The Connection File
 
-This database file is can be found [here](https://github.com/danny00747/mean-stack-web-app/tree/master/config "database file"). 
+This database file is can be found [here](https://github.com/danny00747/mean-stack-web-app/blob/master/config/database.js "database file"). 
 
 ### Creating The Mongoose Connection
 
@@ -121,27 +121,6 @@ Closing the Mongoose connection when the application stops is as much a part of 
 
 To monitor when the application stops, we needed to listen to the Node.js process for an event called **SIGINT**
 
-### Listening for SIGINT on Windows
-
-**SIGINT** is an operating system–level signal that fires on UNIX-based systems such as Linux and macOS. It also fires on some later versions of Windows. If you’re running on Windows and the disconnection events don’t fire, so we had emulate them. To emulate this behavior on Windows, we first added a new npm package, **readline**, to our application. As always, we used the npm install command in the command line like this:
-
-```bash 
-npm install --save readline
-```
-When that’s done, in the database config file, above the event listener code, add the following:
-
-```js
-const readLine = require('readline');
-if (process.platform === 'win32') {
-    const rl = readLine.createInterface({input: process.stdin, output: process.stdout});
-    rl.on('SIGINT', () => {
-        process.emit("SIGINT");
-    });
-}
-
-```
-This code emits the **SIGINT** signal on Windows machines, allowing us to capture it and gracefully close down anything else you need to before the process ends.
-
 Since we use `nodemon` to automatically restart the application, we also needed to listen to a second event on the Node process: **SIGUSR2**. Heroku uses a different event, **SIGTERM**, so we needed to listen for that event as well.
 
 ### Capturing The Process Termination Events
@@ -151,7 +130,6 @@ Capturing these events prevents the default behavior from happening. We need to 
 To do this, we needed three event listeners and one function to close the database connection. Closing the database is an  asynchronous activity, so we needed to pass through whatever function is required to restart or end the Node process as a callback. While we were at it, we chose to display a message to the console confirming that the connection is closed and the reason why. We wrapped all this in a function called `gracefulShutdown` in the database config file:
 
 ```js
-
 const gracefulShutdown = (msg, callback) => {
     mongoose.connection.close(() => {
         console.log(`Mongoose disconnected through ${msg}`);
@@ -159,7 +137,7 @@ const gracefulShutdown = (msg, callback) => {
     });
 };
 ```
-This function is called when the application terminates or when `nodemon` restarts it. The following code snippet shows the two event listeners you need to add to the database config file for this to happen:
+This function is called when the application terminates or when `nodemon` restarts it. The following code snippet shows the two event listeners we needed to add to the database config file for this to happen:
 
 ```js
 process.once('SIGUSR2', () => {
