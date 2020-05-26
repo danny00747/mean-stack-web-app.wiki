@@ -21,31 +21,22 @@ src/
     |    |     ├──all-questions/ 
     |    |     |      |
     |    |     |      ├──all-questions.component.css
-    |    |     |      |
     |    |     |      ├──all-questions.component.html
-    |    |     |      |
     |    |     |      ├──all-questions.component.spec.ts
-    |    |     |      |
     |    |     |      └──all-questions.component.ts
     |    |     |
     |    |     ├──metrics/ 
     |    |     |      |
     |    |     |      ├──all-questions.component.css
-    |    |     |      |
     |    |     |      ├──all-questions.component.html
-    |    |     |      |
     |    |     |      ├──all-questions.component.spec.ts
-    |    |     |      |
     |    |     |      └──all-questions.component.ts
     |    |     |
     |    |     ├──user-table/ 
     |    |     |      |
     |    |     |      ├──all-questions.component.css
-    |    |     |      |
     |    |     |      ├──all-questions.component.html
-    |    |     |      |
     |    |     |      ├──all-questions.component.spec.ts
-    |    |     |      |
     |    |     |      └──all-questions.component.ts
     |    |     |
     |    |     ├──all-users.component.css 
@@ -54,14 +45,82 @@ src/
     |    |     └──all-users.component.ts
     |    |   
     |    ├──dashboard/
+    |    |     |
+    |    |     ├──charts/ 
+    |    |     |      |
+    |    |     |      ├──charts.component.css
+    |    |     |      ├──charts.component.html
+    |    |     |      ├──charts.component.spec.ts
+    |    |     |      └──charts.component.ts
+    |    |     |
+    |    |     ├──dashboard.component.css 
+    |    |     ├──dashboard.component.html
+    |    |     ├──dashboard.component.spec.ts
+    |    |     └──dashboard.component.ts
+    |    |     
     |    ├──home/
+    |    |     |
+    |    |     ├──home.component.css 
+    |    |     ├──home.component.html
+    |    |     ├──home.component.spec.ts
+    |    |     └──home.component.ts
+    |    |     
     |    ├──login/
+    |    |     |
+    |    |     ├──login.component.css 
+    |    |     ├──login.component.html
+    |    |     ├──login.component.spec.ts
+    |    |     └──login.component.ts
+    |    |     
     |    ├──nav-bar/
+    |    |     |
+    |    |     ├──min-nav-bar/ 
+    |    |     |      |
+    |    |     |      ├──min-nav-bar.component.css
+    |    |     |      ├──min-nav-bar.component.html
+    |    |     |      ├──min-nav-bar.component.spec.ts
+    |    |     |      └──min-nav-bar.component.ts
+    |    |     |
+    |    |     ├──navbar.component.css 
+    |    |     ├──navbar.component.html
+    |    |     ├──navbar.component.spec.ts
+    |    |     └──navbar.component.ts
+    |    |     
     |    ├──profile/
+    |    |     |
+    |    |     ├──profile.component.css 
+    |    |     ├──profile.component.html
+    |    |     ├──profile.component.spec.ts
+    |    |     └──profile.component.ts
+    |    |  
     |    ├──questions/
+    |    |     |
+    |    |     ├──results/ 
+    |    |     |      |
+    |    |     |      ├──results.component.css
+    |    |     |      ├──results.component.html
+    |    |     |      ├──results.component.spec.ts
+    |    |     |      └──results.component.ts
+    |    |     |
+    |    |     ├──questions.component.css 
+    |    |     ├──questions.component.html
+    |    |     ├──questions.component.spec.ts
+    |    |     └──questions.component.ts
+    |    | 
     |    ├──register/
+    |    |     |
+    |    |     ├──register.component.css 
+    |    |     ├──register.component.html
+    |    |     ├──register.component.spec.ts
+    |    |     └──register.component.ts
+    |    |  
     |    └──reviews/
-    |
+    |    |     |
+    |    |     ├──reviews.component.css 
+    |    |     ├──reviews.component.html
+    |    |     ├──reviews.component.spec.ts
+    |    |     └──reviews.component.ts
+    |    |  
     ├──directives/ 
     |    |
     |    ├──add-class.directive.ts
