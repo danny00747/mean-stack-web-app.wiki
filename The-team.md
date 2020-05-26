@@ -36,6 +36,22 @@ describe what each member of the team did ....
              <td>/question/:questionId</td>
              <td>https://webapp.com/api/question/123</td>  
          </tr>
+         <tr>
+             <td>Created a mongodb database in the cloud for deployment purpose</td>
+             <td>/question/:questionId</td>
+             <td>https://webapp.com/api/question/123</td>  
+         </tr>
+         <tr>
+             <td>Created a mongodb database in the cloud for deployment purpose</td>
+             <td>/question/:questionId</td>
+             <td>https://webapp.com/api/question/123</td>  
+         </tr>
+         <tr>
+             <td>Created a mongodb database in the cloud for deployment purpose</td>
+             <td>/question/:questionId</td>
+             <td>https://webapp.com/api/question/123</td>  
+         </tr>
+
     </tbody>
 </table> 
 
