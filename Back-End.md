@@ -236,7 +236,7 @@ We used Postman to test our API routes.
 ### Questions collection
 
 <h1 align="center">
-    <a><img width="600" height="270" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/questions-collection.PNG" alt="questions collection" /></a>
+    <a><img width="731" height="311" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/questions-collection.PNG" alt="questions collection" /></a>
 </h1>
 
 ### Users collection
@@ -248,7 +248,7 @@ We used Postman to test our API routes.
 ### Review collection
 
 <h1 align="center">
-    <a><img width="480" height="230" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/reviews-collection.PNG" alt="review collection" /></a>
+    <a><img width="735" height="265" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/reviews-collection.PNG" alt="review collection" /></a>
 </h1>
 
 
