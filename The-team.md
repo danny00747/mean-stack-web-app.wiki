@@ -27,14 +27,14 @@ describe what each member of the team did ....
              <td>Added user's level and score feature in backend</td>  
          </tr>
          <tr>
-             <td>Added JWT to authenticate users </td>
-             <td>/question/:questionId</td>
-             <td>https://webapp.com/api/question/123</td>  
+             <td>Added JWT to authenticate users</td>
+             <td>Created fill in the banks question ui</td>
+             <td>Added test coverage reporters such as Istanbul</td>  
          </tr>
          <tr>
              <td>Created a MongoDB cluster with MongoDB Atlas</td>
-             <td>/question/:questionId</td>
-             <td>https://webapp.com/api/question/123</td>  
+             <td>Created fill in the banks question ui</td>
+             <td>Added test coverage reporters such as Istanbul</td>  
          </tr>
          <tr>
              <td>Created a mongodb database in the cloud for deployment purpose</td>
