@@ -51,7 +51,6 @@ describe what each member of the team did ....
              <td>/question/:questionId</td>
              <td>https://webapp.com/api/question/123</td>  
          </tr>
-
     </tbody>
 </table> 
 
