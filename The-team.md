@@ -8,7 +8,7 @@ The dev team has 3 membres :
 
 ## Collaboration of the team
 
-The table below has a general view of what each member of the team did implemented ....
+The table below has a general view of what each member of the team implemented ....
 
 <table>
     <thead>
@@ -58,6 +58,11 @@ The table below has a general view of what each member of the team did implement
              <td>Set up the api doc on github pages</td>
              <td>Added reviews model in the api doc</td>
              <td>Set up a testing database</td>  
+         </tr>
+        <tr>
+             <td>Added the Helmet library</td>
+             <td>Added the consola library</td>
+             <td>Added the chartjs library</td>  
          </tr>
          <tr>
              <td>Deployed the app to heroku</td>
