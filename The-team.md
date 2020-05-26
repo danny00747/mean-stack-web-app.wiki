@@ -33,23 +33,28 @@ describe what each member of the team did ....
          </tr>
          <tr>
              <td>Created a MongoDB cluster with MongoDB Atlas</td>
-             <td>Created fill in the banks question ui</td>
+             <td>Created boolean question ui</td>
              <td>Added test coverage reporters such as Istanbul</td>  
          </tr>
          <tr>
-             <td>Created a mongodb database in the cloud for deployment purpose</td>
-             <td>/question/:questionId</td>
-             <td>https://webapp.com/api/question/123</td>  
+             <td>Implemented some e2e tests</td>
+             <td>Added all users page </td>
+             <td>Added update & delete feature on all users page</td>  
          </tr>
          <tr>
-             <td>Created a mongodb database in the cloud for deployment purpose</td>
-             <td>/question/:questionId</td>
-             <td>https://webapp.com/api/question/123</td>  
+             <td>Added the reviews page ui</td>
+             <td>Added user info page</td>
+             <td>Added filter/search feature on some pages</td>  
          </tr>
          <tr>
-             <td>Created a mongodb database in the cloud for deployment purpose</td>
-             <td>/question/:questionId</td>
-             <td>https://webapp.com/api/question/123</td>  
+             <td>Set up the api doc on github pages</td>
+             <td>Added reviews model in the api doc</td>
+             <td>Set up a testing database</td>  
+         </tr>
+         <tr>
+             <td>Deployed the app to heroku</td>
+             <td>Added a rating library</td>
+             <td>Added the timeago library</td>  
          </tr>
     </tbody>
 </table> 
