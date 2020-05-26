@@ -38,4 +38,13 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
     <a><img width="1031" height="369" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/clockly.PNG" alt="clockify" /></a>
 </h1> 
 
+## References used 
+
+- Web Development with MongoDB and NodeJ by Bruno Joseph D'mello, Jason Krol, Mithun Satheesh
+- Angular in Action by Jeremy Wilken
+- Pro REST API Development with Node.js by Fernando Doglio
+- https://docs.mongodb.com/
+- https://angular.io/docs
+- https://getbootstrap.com/docs/4.5/getting-started/introduction/
+
 
