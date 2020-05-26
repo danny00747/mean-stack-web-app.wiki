@@ -13,13 +13,13 @@ describe what each member of the team did ....
     <tbody>
         <tr>
             <td>Set up the backend MVC structure</td>
-            <td>added form validation on all forms on the website</td>  
-            <td>https://webapp.com/api/question</td>   
+            <td>Added form validation on all forms on the website</td>  
+            <td>Implemented some integration test for the api</td>   
          </tr>
          <tr>
              <td>Set up the angular app with basic pages </td>
-             <td>/questions</td>
-             <td>https://webapp.com/api/questions</td>   
+             <td>Added pagination some pages </td>
+             <td></td>   
         </tr>
         <tr>
              <td>Read a specific question</td>
