@@ -60,5 +60,12 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
 - https://github.com/adamgruber/mochawesome
 - https://github.com/danielgtaylor/aglio
 - https://apiblueprint.org/
+- https://owasp.org/www-project-top-ten/
+- https://devcenter.heroku.com/articles/getting-started-with-nodejs
+- https://angular.io/guide/reactive-forms
+- https://angular.io/guide/attribute-directives
+- https://openclassrooms.com/en/courses/4668271-developpez-des-applications-web-avec-angular
+- https://medium.com/angular-in-depth/lazy-load-components-in-angular-596357ab05d8
+- https://jasonwatmore.com/post/2018/09/07/angular-6-basic-http-authentication-tutorial-example
 
 
