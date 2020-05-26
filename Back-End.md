@@ -3,7 +3,7 @@
 
 Node.js is a JavaScript runtime environment that runs server-side. Within that environment, we can use JavaScript to build our software, our REST APIs, and invoke external services through their APIs. This fact is especially convenient for developers who are crossing over from front-end development as they should already be familiar with JavaScript, making the transition more natural. It also has the bonus of unifying all of the codebase under a single programming language.
 
-REST stands for REpresentational State Transfer. REST is web standards based architecture and uses HTTP Protocol. It revolves around resource where every component is a resource and a resource is accessed by a common interface using HTTP standard methods.
+REST stands for Representational State Transfer. REST is web standards based architecture and uses HTTP Protocol. It revolves around resource where every component is a resource and a resource is accessed by a common interface using HTTP standard methods.
 
 A REST Server simply provides access to resources and REST client accesses and modifies the resources using HTTP protocol. Here each resource is identified by URIs/ global IDs. REST uses various representation to represent a resource like text, JSON, XML but JSON is the most popular one and the one we used in this application.
 
@@ -38,53 +38,7 @@ If it's not already the case, here is how to do it :
 
 In every Node application, you should have a file in the root folder of the application called `package.json`. This file can contain various metadata about a project, including the packages that it depends on to run. The following listing shows the `package.json` file that you can find in the root folder of the backend side of this application.
 
-```json
-{
-  "name": "server",
-  "version": "1.0.0",
-  "engines": {
-    "node": "12.14.1"
-  },
-  "description": "back end server with node.js",
-  "main": "app.js",
-  "scripts": {
-    "heroku-postbuild": "npm run install",
-    "start": "node app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/danny00747/mean-stack-web-app.git"
-  },
-  "keywords": [
-    "backend",
-    "server"
-  ],
-  "author": "Daniel Olivier",
-  "license": "MIT",
-  "dependencies": {
-    "accesscontrol": "^2.2.1",
-    "bcryptjs": "^2.4.3",
-    "body-parser": "^1.19.0",
-    "consola": "^2.11.3",
-    "cors": "^2.8.5",
-    "dotenv": "^8.2.0",
-    "express": "^4.17.1",
-    "jsonwebtoken": "^8.5.1",
-    "mongoose": "^5.9.3",
-    "mongoose-unique-validator": "^2.0.3",
-    "passport": "^0.4.1",
-    "passport-jwt": "^4.0.0",
-    "readline": "^1.3.0",
-    "watch": "^1.0.2"
-  },
-  "devDependencies": {
-    "@types/express": "^4.17.1",
-    "@types/mongoose": "^5.7.3"
-  }
-}
-
-```
+The backend `package.json` file can be found [here](https://github.com/danny00747/mean-stack-web-app/blob/master/package.json "package.json")
 
 Any  Node  application  or  module  can  have  dependencies  defined  in  a  `package.json` file. Installing them is easy and is done the same way regardless of the application or module. Using a terminal prompt in the same folder as the `package.json` file, run the following command : 
 
@@ -134,19 +88,17 @@ This module lets you authenticate endpoints using a JSON web token. It is intend
 
 - **Others Dependencies**
 
-They are self-explanatory
+They are self-explanatory...
 
 ### File Structure
 
-The backend is built in the MVC architecture. MVC architecture separates the data (model), the display (view) and the application logic (controller). This separation aims to remove any  tight  coupling  between  the  components,  theoretically  making  code  more  maintainable and reusable. But this the backend is a REST API express app there are no views. Instead of views, there are routes that define the API endpoints. 
+The backend is built in the MVC architecture. MVC architecture separates the data (model), the display (view) and the application logic (controller). This separation aims to remove any  tight  coupling  between  the  components,  theoretically  making  code  more  maintainable and reusable. It's important to note that the Nodejs REST API has no views, in production the Express server servers static files that are generated once the Angular app has been built. 
 
 The backend's files structure can be found [here](https://github.com/danny00747/mean-stack-web-app/tree/master/server-side "files structure")
 
 ### REST API
 
-A REST API is a stateless interface to your application. In the case of the MEAN stack,the REST API is used to create a stateless interface to your database, enabling a way for other applications to work with the data. REST APIs have an associated set of standards. 
-
-Although you don’t have to stick to these standards for your own API, it’s generally best to, as it means that any API you create will follow the same approach. It also means that you’re used to doing things the “right” way if you decide that you’re going to make your API public. In basic terms, a REST API takes an incoming HTTP request, does some processing, and always sends back an HTTP response.
+A REST API is a stateless interface to your application. In the case of the MEAN stack, the REST API is used to create a stateless interface to your database, enabling a way for other applications to work with the data. REST APIs have an associated set of standards. 
 
 <table>
     <thead>
@@ -160,27 +112,27 @@ Although you don’t have to stick to these standards for your own API, it’s g
         <tr>
             <td>Create new question</td>
             <td>/question</td>
-            <td>http://webapp.com/api/question</td>   
+            <td>https://webapp.com/api/question</td>   
          </tr>
          <tr>
              <td>Read list of questions</td>
              <td>/questions</td>
-             <td>http://webapp.com/api/questions</td>   
+             <td>https://webapp.com/api/questions</td>   
         </tr>
         <tr>
              <td>Read a specific question</td>
              <td>/question/:questionId</td>
-             <td>http://webapp.com/api/question/123</td>  
+             <td>https://webapp.com/api/question/123</td>  
          </tr>
          <tr>
              <td>Update a specific question</td>
              <td>/question/:questionId</td>
-             <td>http://webapp.com/api/question/123</td>  
+             <td>https://webapp.com/api/question/123</td>  
          </tr>
          <tr>
              <td>Delete a specific question</td>
              <td>/question/:questionId</td>
-             <td>http://webapp.com/api/question/123</td>  
+             <td>https://webapp.com/api/question/123</td>  
          </tr>
     </tbody>
 </table> 
@@ -197,9 +149,11 @@ The API documentation available [here](https://danny00747.github.io/mean-stack-w
 - [x] All CRUD ops possible on users model
 - [x] Can register user who is directly stored in a the database
 - [x] Stores hashed passwords in the database
-- [x] Can authenticate users using Json Web Tokens 
+- [x] Can authenticate users using JSON Web Tokens 
 - [x] Can assign users roles such as admin, teacher and student
 - [x] All users of the application have permissions assigned to them defining what they are & aren't allowed to do.
+- [x] The API has been tested with a 90% code coverage. Available [here](https://test-coverage.netlify.app/ "test coverage")
+- [x] The Express server logs important actions into the database
 - [x] An error handler is available at every level of the application to avoid crashing the server.   
 
 ## Authentication
