@@ -31,3 +31,11 @@ E2E tests report available [here](https://e2e-report.netlify.app/ "e2e tests")
 ## End to End Tests Live Demo 
 
 E2E tests live demo [here](https://www.youtube.com/watch?v=mJZop5IRazU&feature=youtu.be "live demo")
+
+## Application architecture
+
+Mean stack architecture
+
+<h1 align="center">
+    <a><img width="1055" height="514" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/mean-architecture.jpg" alt="app archi" /></a>
+</h1> 
