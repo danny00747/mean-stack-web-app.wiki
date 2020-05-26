@@ -61,7 +61,7 @@ Opening and closing connections to databases can take a little bit of time, espe
 
 ### Setting Up The Connection File
 
-This database file is can be found [here](https://github.com/danny00747/mean-stack-web-app/blob/master/server-side/config/database.js "database file"). 
+This database file is can be found [here](https://github.com/danny00747/mean-stack-web-app/tree/master/config "database file"). 
 
 ### Creating The Mongoose Connection
 
