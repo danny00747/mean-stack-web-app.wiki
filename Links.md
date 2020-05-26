@@ -40,7 +40,7 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
 
 ## References used 
 
-- Web Development with MongoDB and NodeJ by Bruno Joseph D'mello, Jason Krol, Mithun Satheesh
+- Web Development with MongoDB and NodeJ by Bruno Joseph D'mello & Jason Krol
 - Angular in Action by Jeremy Wilken
 - Pro REST API Development with Node.js by Fernando Doglio
 - https://docs.mongodb.com/
