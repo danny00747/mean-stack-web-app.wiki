@@ -40,7 +40,7 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
 
 ## Interesting points that makes our projet unique (R15)
 
-- continuous deployment on heroku 
+- set up a continuous deployment pipeline on heroku 
 - logs are saved in the database 
 - we have an A+ score on [securityheaders](https://securityheaders.com/ "securityheaders")
 - the api has been tested with a 90.02% code coverage
