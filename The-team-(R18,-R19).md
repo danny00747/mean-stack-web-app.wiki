@@ -1,6 +1,6 @@
 ## The Team
 
-The dev team has 3 membres : 
+The dev team has 3 members : 
 
 1. **Autome Edwin** ([@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin"))
 2. **Daniel Olivier** ([@danny00747](https://github.com/danny00747 "Daniel Olivier"))
