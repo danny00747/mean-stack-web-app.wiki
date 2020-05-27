@@ -71,7 +71,7 @@ Creating a Mongoose connection can be as simple as declaring the URI for your da
     <a><img width="720" height="92" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/mongoose-url.PNG" alt="review collection" /></a>
 </h3>
 
-The username, password, and port are optional. On your local  machine, your data-base URI will be simple. For now, assuming that you have MongoDB installed on your local machine, adding the following code snippet to the database config file is all you need to create a connection:
+The username, password, and port are optional. On our local  machine, our database URI is simple : `mongodb://localhost:27017/web_app`. The following code snippet is shows how we created a database connection:
 
 ```js
 const mongoose = require('mongoose');
