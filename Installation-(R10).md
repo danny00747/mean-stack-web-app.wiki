@@ -14,4 +14,4 @@
 
 **Step 5** : to start the express server, go in the root folder and run this command `nodemon` if is not installed, install it using this command  `npm install nodemon` 
 
-**Step 4** : to start the angular app, go in the root of the client-side folder and run this command `npm start`
+**Step 6** : to start the angular app, go in the root of the client-side folder and run this command `npm start`
