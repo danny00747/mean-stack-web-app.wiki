@@ -366,4 +366,11 @@ This helps the admin detect easily where and when something went wrong which sav
     <a><img width="1025" height="962" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/monitor.PNG" alt="monitor" /></a>
 </h1>
 
+## References
+
+- https://developer.mozilla.org/en-US/
+- https://owasp.org/www-project-top-ten/
+- https://www.cloudflare.com/learning/security/what-is-web-application-security/
+- https://github.com/helmetjs/helmet
+- https://scotthelme.co.uk/ 
 
