@@ -38,7 +38,19 @@ Lighthouse Report available [here](https://lighthouse-report.netlify.app/ "light
 ## Trello
 The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "trello")
 
-## References used 
+## Interesting points that makes our projet unique (R15)
+
+- continuous deployment on heroku 
+- logs are saved in the database 
+- we have an A+ score on [securityheaders](https://securityheaders.com/ "securityheaders")
+- the api has been tested with a 90.02% code coverage
+- e2e tests cover all pages of our application
+- deployed all our test reports on [netlify](https://app.netlify.com/ "netlify")
+- generated a lighthouse report 
+- implemented a role-based access control
+- The backend is an MVC architecture 
+
+## References used (R16)
 
 - Web Development with MongoDB and NodeJ by Bruno Joseph D'mello & Jason Krol
 - Angular in Action by Jeremy Wilken
