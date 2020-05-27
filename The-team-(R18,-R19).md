@@ -2,9 +2,9 @@
 
 The dev team has 3 membres : 
 
-1. **Daniel Olivier** ([@danny00747](https://github.com/danny00747 "Daniel Olivier"))
-2. **Morgan Valentin** ([@momo007dev](https://github.com/momo007dev "Morgan Valentin")) 
-3. **Autome Edwin** ([@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin"))
+1. **Autome Edwin** ([@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin"))
+2. **Daniel Olivier** ([@danny00747](https://github.com/danny00747 "Daniel Olivier"))
+3. **Morgan Valentin** ([@momo007dev](https://github.com/momo007dev "Morgan Valentin")) 
 
 ## Group collaboration
 
