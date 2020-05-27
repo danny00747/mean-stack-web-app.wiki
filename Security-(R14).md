@@ -179,6 +179,21 @@ app.use(helmet.hsts({
 
 ## DNS Prefetch Control
 
+- **The attack**
+
+When you visit a URL, your browser has to look up the domain’s IP address. For example, it has to resolve devwebapp.herokuapp.com to 93.184.216.34. This process is called DNS.
+
+Browsers can start these DNS requests before the user even clicks a link or loads a resource from somewhere. This improves performance when the user clicks the link, but has privacy implications for users. It can appear as if a user is visiting things they aren’t visiting.
+
+- **The header**
+
+The `X-DNS-Prefetch-Control` header tells browsers whether they should do DNS prefetching. To disable DNS prefetching, we set the `X-DNS-Prefetch-Control` header to off. 
+
+```js
+// Sets "X-DNS-Prefetch-Control: off".
+app.use(helmet.dnsPrefetchControl());
+```
+
 ## Content Security Policy
 
 **Content Security Policy (CSP)** is one of the main web-based security mechanisms which helps server administrators to reduce their risks caused by Cross-Site-Scripting (XSS) or code injection attacks. The CSP is nothing more than a policy that defines from where and to where a something can be loaded and fetched. A CSP compatible browser will then only execute scripts loaded in source files received from those `allowlisted` domains, ignoring all other script.
