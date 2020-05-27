@@ -15,3 +15,5 @@
 **Step 5** : to start the express server, go in the root folder and run this command `nodemon` if the latter is not installed, install it using this command `npm install nodemon` 
 
 **Step 6** : to start the angular app, go in the root of the client-side folder and run this command `npm start`
+
+The express server might not run because it can't find the `.env` file with the JWT secret key so you will need to create an `.env` in root directory and inside this file have this variable : `JWT_KEY=***`. The *** represents anything you want as your jwt secret. 
