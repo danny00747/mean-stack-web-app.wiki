@@ -17,3 +17,18 @@
 **Step 6** : to start the angular app, go in the root of the client-side folder and run this command `npm start`
 
 The express server might not run because it can't find the `.env` file with the JWT secret key so you will need to create an `.env` in root directory and inside this file have this variable : `JWT_KEY=***`. The *** represents anything you want as your jwt secret. 
+
+The `.env` should have the following variables : 
+
+```js 
+DB_HOST=xxx or localhost:27017
+DB_PASS=xxx
+PORT=xxx
+JWT_KEY=xxx
+ADMIN_ID=xxx
+ADMIN_PSD=xxx
+ADMIN_PSEUDO=xxx
+NODE_ENV=xxx
+
+MONGODB_URI = xxx
+```
