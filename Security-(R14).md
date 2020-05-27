@@ -360,3 +360,10 @@ That page looks like this :
     <a><img width="1746" height="900" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/logs.PNG" alt="logs" /></a>
 </h1>
 
+This helps the admin detect easily where and when something went wrong which saves a lot time. We set up as well an **_uptimerobot_** to monitor our website and send us a message just in case the website went down. 
+
+<h1 align="center">
+    <a><img width="1025" height="962" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/monitor.PNG" alt="monitor" /></a>
+</h1>
+
+
