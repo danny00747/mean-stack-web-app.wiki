@@ -320,3 +320,11 @@ Although these protections are largely unnecessary in modern browsers (like thos
 ## X Frame Options
 
 ## Insufficient Logging And Monitoring
+
+We all know how important it is to have some logging in your application so what we did is save all our logs into our database. The reason behind was that we wanted the admin to have an UI for logs instead of looking directly to the database trying to find one single log, so we made a page that is not available with the admin account. 
+
+That page looks like this : 
+<h1 align="center">
+    <a><img width="1746" height="1076" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/logs.PNG" alt="logs" /></a>
+</h1>
+
