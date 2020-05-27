@@ -47,6 +47,7 @@ The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "tr
 - e2e tests cover all pages of our application
 - deployed all our test reports on [netlify](https://app.netlify.com/ "netlify")
 - generated a lighthouse report 
+- we monitor and listen to our database connection events
 - implemented a role-based access control
 - The backend is an MVC architecture 
 
