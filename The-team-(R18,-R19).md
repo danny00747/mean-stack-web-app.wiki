@@ -22,7 +22,7 @@ My point is, teachers should pick one backend framework/library and front end fr
 
 ### _[@momo007dev](https://github.com/momo007dev "Morgan Valentin")_
 
-
+This project was very interesting despite the fact that we had to learn everything by ourselves which requires a lot of time. I would have preferred that the teachers fixed the technologies to be used as for the course of Java. Having said all that this project was indeed very rewarding.
 
 
 
