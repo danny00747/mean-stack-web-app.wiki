@@ -8,6 +8,10 @@ The dev team has 3 membres :
 
 ## Personal Conclusions
 
+### _[@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin")_
+
+It was not easy to find time to mix this project with the other two of this four-year period. In addition, learning technologies as a self-taught company and looking for a client adds considerable time to this project in addition to the development itself. Nevertheless, learning these frameworks/language was very interesting and it made me want to learn even more in web development
+
 ### _[@danny00747](https://github.com/danny00747 "Daniel Olivier")_
 
 I personally found the projet challenging, interesting and learned lots of things. However i do think that for all students to get the best out of this course despite their background in web development, it's important for them to have basic concepts of how to develop a web application. That can be achieved if teachers decide to NOT let students pick and choose their favorites technologies/frameworks to work with. 
@@ -20,9 +24,7 @@ My point is, teachers should pick one backend framework/library & one front end 
 
 This project was very interesting despite the fact that we had to learn everything by ourselves which requires a lot of time. I would have preferred that the teachers fixed the technologies to be used as for the course of Java. Having said all that this project was indeed very rewarding.
 
-### _[@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin")_
 
-It was not easy to find time to mix this project with the other two of this four-year period. In addition, learning technologies as a self-taught company and looking for a client adds considerable time to this project in addition to the development itself. Nevertheless, learning these frameworks/language was very interesting and it made me want to learn even more in web development
 
 
 
