@@ -2,15 +2,11 @@
 
 The dev team has 3 membres : 
 
-1. **Autome Edwin** ([@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin"))
-2. **Daniel Olivier** ([@danny00747](https://github.com/danny00747 "Daniel Olivier"))
-3. **Morgan Valentin** ([@momo007dev](https://github.com/momo007dev "Morgan Valentin")) 
+1. **Daniel Olivier** ([@danny00747](https://github.com/danny00747 "Daniel Olivier"))
+2. **Morgan Valentin** ([@momo007dev](https://github.com/momo007dev "Morgan Valentin")) 
+3. **Autome Edwin** ([@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin"))
 
 ## Personal Conclusions
-
-### _[@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin")_
-
-It was not easy to find time to mix this project with the other two of this four-year period. In addition, learning technologies as a self-taught company and looking for a client adds considerable time to this project in addition to the development itself. Nevertheless, learning these frameworks/language was very interesting and it made me want to learn even more in web development
 
 ### _[@danny00747](https://github.com/danny00747 "Daniel Olivier")_
 
@@ -23,6 +19,10 @@ My point is, teachers should pick one backend framework/library and front end fr
 ### _[@momo007dev](https://github.com/momo007dev "Morgan Valentin")_
 
 This project was very interesting despite the fact that we had to learn everything by ourselves which requires a lot of time. I would have preferred that the teachers fixed the technologies to be used as for the course of Java. Having said all that this project was indeed very rewarding.
+
+### _[@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin")_
+
+It was not easy to find time to mix this project with the other two of this four-year period. In addition, learning technologies as a self-taught company and looking for a client adds considerable time to this project in addition to the development itself. Nevertheless, learning these frameworks/language was very interesting and it made me want to learn even more in web development
 
 
 
