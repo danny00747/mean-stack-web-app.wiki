@@ -317,7 +317,39 @@ Although these protections are largely unnecessary in modern browsers (like thos
 
 ## Strict Transport Security
 
+- **The attack**
+
+HTTPS is a secure protocol. HTTP, by contrast, is not. HTTP users are vulnerable to person-in-the-middle attacks and nothing sent is encrypted. I like to think of insecure HTTP as “anything goes”.
+
+- **The header**
+
+The Strict-Transport-Security HTTP header tells browsers to stick with HTTPS and never visit the insecure HTTP version. Once a browser sees this header, it will only visit the site over HTTPS for the next 60 days:
+
+```js
+const sixtyDaysInSeconds = 5184000
+app.use(helmet.hsts({
+  maxAge: sixtyDaysInSeconds,
+  includeSubDomains: true
+}))
+```
+
 ## X Frame Options
+
+- **The attack**
+
+The attacker wants you to click something that you don’t actually want to click, and they do it by hiding the link/button behind something else that they can trick you into clicking on. Clickjacking can be used to get you to click anything you don’t want to. These things include unintentional endorsements on social networks, clicking advertisements etc...
+
+
+- **The header**
+
+The `X-Frame-Options` header tells browsers to prevent a webpage from being put in an **iframe**. When browsers load iframes, they’ll check the value of the X-Frame-Options header and abort loading if it’s not allowed.
+
+The header has three options but the one we chose is `X-Frame-Options: SAMEORIGIN`
+
+```js
+app.use(helmet.frameguard({ action: 'sameorigin' }))
+```
+This will prevent anyone from putting the page in an iframe unless it’s on the same origin. That generally means that we can put our own pages in iframes, but nobody else can.
 
 ## Insufficient Logging And Monitoring
 
