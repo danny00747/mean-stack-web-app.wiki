@@ -10,11 +10,11 @@ The dev team has 3 membres :
 
 ### _[@danny00747](https://github.com/danny00747 "Daniel Olivier")_
 
-I personally found the projet challenging, interesting and learned lots of things. However i do think that for all students to get the best out of this course despite their background in web development, it's important for them to have basic concepts of how to develop a web application. That can be achieved if teacher decide do NOT let students pick and choose their favorites technologies and let them discover a whole new world on their own. 
+I personally found the projet challenging, interesting and learned lots of things. However i do think that for all students to get the best out of this course despite their background in web development, it's important for them to have basic concepts of how to develop a web application. That can be achieved if teachers decide to NOT let students pick and choose their favorites technologies/frameworks to work with. 
 
-For instance, next year teachers could decide that the project should be done in Django/react or Java/angular, the technologie doesn't really matter here, what matters is have to have all students learn the basic concepts in web development such what is an API ? how does it work ? why we need it ? what are the types of a web application architecture like micro service or monolithic ? what is a server-less application ? what is JWT ? etc...
+For instance, next year teachers could decide that the project should be done in Django/React or Java/Angular, the framework doesn't really matter here, what matters is have to have all students learn the basic concepts in web development such as : what is an API ? how does it work ? why we need it ? what are the types of a web application architecture like micro service or monolithic ? what is a server-less application ? what is JWT ? etc...
 
-My point is, teachers should pick one backend framework/library and front end framework/library make sure before coding students already understand concepts i described above. From there later in life it will be easy for students to switch between different frameworks and technologies because they have already understood the basic concepts of a web application. 
+My point is, teachers should pick one backend framework/library & one front end framework/library and make sure before coding, students already have a good understanding of concepts mentioned above. From there later in life it will be easy for them to switch between different frameworks and technologies because they have already understood the basic concepts of a web application. 
 
 ### _[@momo007dev](https://github.com/momo007dev "Morgan Valentin")_
 
