@@ -38,12 +38,6 @@ Lighthouse Report available [here](https://lighthouse-report.netlify.app/ "light
 ## Trello
 The web app trello can be found [here](https://trello.com/b/UOMmaGtC/dev-web "trello")
 
-## Clockify
-
-<h1 align="center">
-    <a><img width="1031" height="369" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/clockly.PNG" alt="clockify" /></a>
-</h1> 
-
 ## References used 
 
 - Web Development with MongoDB and NodeJ by Bruno Joseph D'mello & Jason Krol
