@@ -26,7 +26,9 @@ As far as installation is concerned, in this section there are very few things t
 
 For deployment purposes, we set up a cloud database with MongoDB Atlas. MongoDB Atlas is the global cloud database service for modern applications. It provides an easy way to host and manage your data in the cloud. If you don't feel like creating a MongoDB Atlas account, we can give you read access to our cloud database already in place. 
 
-## MongoDB (R7)
+## MongoDB
+
+**(R7)**
 
 MongoDB is an open-source document database that provides high performance, high availability, and automatic scaling.
 
@@ -169,7 +171,9 @@ That’s quite a lot of stuff in to the database config file, so take a moment t
 * Monitored the Mongoose connection events
 * Monitored some Node process events so that you can close the Mongoose connection when the application ends
 
-## Models (R8)
+## Models 
+
+**(R8)**
 
 All models in the database can be found in the [**API documentation**](https://danny00747.github.io/mean-stack-web-app/ "api doc").  
 
