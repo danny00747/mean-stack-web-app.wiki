@@ -32,6 +32,8 @@ MongoDB is an open-source document database that provides high performance, high
 
 In simple words, you can say that - Mongo DB is a document-oriented database. It is an open source product, developed and supported by a company named 10gen.
 
+We chose to work with MongoDB over relational database like SQL or PostgreSQL because of the relationship between our entities. We only have a many to one relationship in our database and we thought using a relational database would be over-engineering the application. 
+
 ## Mongoose
 
 <h3 align="center">
