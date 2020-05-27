@@ -12,7 +12,7 @@
 7. [Cross Site Scripting](#Cross-Site-Scripting)
 8. [Strict Transport Security](#Strict-Transport-Security) 
 9. [X Frame Options](#X-Frame-Options)
-10. [Insufficient Logging And Monitoring](#SInsufficient-Logging-And-Monitoring)
+10. [Insufficient Logging And Monitoring](#Insufficient-Logging-And-Monitoring)
 
 ---
 
@@ -325,6 +325,6 @@ We all know how important it is to have some logging in your application so what
 
 That page looks like this : 
 <h1 align="center">
-    <a><img width="1746" height="1076" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/logs.PNG" alt="logs" /></a>
+    <a><img width="1746" height="900" src="https://github.com/danny00747/mean-stack-web-app/blob/master/wiki/images/logs.PNG" alt="logs" /></a>
 </h1>
 
