@@ -1,6 +1,6 @@
 # Installation manual
 
-**Step 1** : clone the git repository 
+**Step 1** : clone this git repository 
 
 **Step 2** : install node and npm on your machine
 
