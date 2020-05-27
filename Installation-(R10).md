@@ -1,5 +1,17 @@
 # Installation manual
 
-**Step 1** : 
-**Step 1** : 
-**Step 1** : 
+**Step 1** : clone the git repository 
+
+**Step 2** : install node and npm on your machine
+
+**Step 3** : install Angular CLI
+
+**Step 3** : install MongoDB and possibly MongoDB Compass or anything MongoDB GUI
+
+**Step 4** : go in root folder and run this command `npm install`
+
+**Step 4** : go in the root of the client-side folder and run this command `npm install`
+
+**Step 5** : to start the express server, go in the root folder and run this command `nodemon` if is not installed, install it using this command  `npm install nodemon` 
+
+**Step 4** : to start the angular app, go in the root of the client-side folder and run this command `npm start`
