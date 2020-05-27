@@ -68,7 +68,7 @@ NPM bcryptjs is a library to hash and compare the passwords in Node.
 
 To create a secure application, it is always considered a safe practice NOT to store a user’s password in the database in plain text format. If not in plain text format, then what else we can do?
 
-Here is the solution, generate a hash (complex string and numbers) and store that hash in the database. You can decipher your hashed password later by using the comparing method.
+The solution is to generate a hash (complex string and numbers) and store that hash in the database.
 
 - **body-parser**
 
@@ -98,7 +98,7 @@ The backend's files structure can be found [here](https://github.com/danny00747/
 
 ### REST API
 
-A REST API is a stateless interface to your application. In the case of the MEAN stack, the REST API is used to create a stateless interface to your database, enabling a way for other applications to work with the data. REST APIs have an associated set of standards. 
+A REST API is a stateless interface to your application. In the case of the MEAN stack, the REST API is used to create a stateless interface to our database, enabling a way for other applications to work with the data.  
 
 <table>
     <thead>
