@@ -6,6 +6,14 @@ The dev team has 3 membres :
 2. **Morgan Valentin** ([@momo007dev](https://github.com/momo007dev "Morgan Valentin")) 
 3. **Autome Edwin** ([@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin"))
 
+## Group collaboration
+
+We used the following communication tools to communicate :
+
+- Messenger
+- Discord
+- Github
+
 ## Personal Conclusions
 
 ### _[@AutomeEdwin](https://github.com/AutomeEdwin "Autome Edwin")_
